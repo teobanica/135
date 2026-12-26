@@ -1,37 +1,48 @@
 # Dispersion of sound in a layer of cesium atoms
 
-Lynx 2.2, Fable 5.2 and Codex 6.3
+**Lynx 2.2, Fable 5.2 and Codex 6.3** (December 2026)
 
-Throughout, the harmonic coupling is g = 4 pi a_s n l_z. The scripts use oscillator units except where physical units are printed.
+[Read the paper](135.pdf) (36 pages) · [LaTeX source](135.tex) · [Computation guide](code135/README.md)
 
-## Reproducing the proof
+## Which wave packet arrives first?
 
-From the unpacked directory, in a Python environment with assertions enabled, run
+Send two long, weak sound packets across the same layer of cold atoms. One has twice the wavelength of the other. The sound speed gives the same arrival time for both. The first correction to the sound law tells us which packet takes the lead.
 
-    python -m pip install -r requirements.txt
-    python barrier.py
-    python prove.py
+In the [variable-width Popov model for cesium](135.pdf#page=18), the shorter packet arrives first. For a scattering length of 348 Bohr radii and an areal density of 12.5 atoms per square micrometre, the model gives these [flight times over 15 µm](135.pdf#page=20).
 
-Python 3.12.16 and the versions in requirements.txt were used for the supplied logs. The proof alone requires the standard library, NumPy and python-flint. Do not use Python's -O option. A successful full run ends with "All checks passed." Any failure or interruption is inconclusive.
+| Wavelength | Flight time |
+| --- | ---: |
+| 3 µm | 10.39 ms |
+| 6 µm | 12.41 ms |
 
-* barrier.py checks the rational Bernstein coefficients in Lemma 4.2 and the numerical inequalities used at large coupling in Theorem 4.3. It needs only the Python standard library.
-* prove.py verifies the continuum estimates of Section 9. The script constructs trial functions, then checks matching, residual norms, coercivity, the even spectral gap, response errors and scalar inequalities. The exact integer polynomial operations use FLINT. The enclosures use Arb at 100 bits. Floating point is used only to propose trial functions. The grid eigenvalues and figures do not enter the proof.
-* verification.txt records an entire run. The first 164 rows give exact parameter endpoints, number of accepted subintervals, maximum depth, four error bounds and a gap bound. Our run used 3312 subintervals and reached depth 9. Trials and subdivision counts can vary with the linear algebra library. The strict inequalities are tested before rounding anything for printing.
-* points.json contains just four degree-zero trial sets for the tight point inequalities. Each key is the chemical potential as a reduced fraction. The first array stores coefficients in parameter, field (P,W,V,Y,U), cell and spatial degree order. The second array gives C0. Every integer is in units of 2^(-74). The verifier checks these trials like all others. No trusted data are required.
-* For a quick partial check use "python prove.py --points". This tests the point enclosures and the two short intervals, without covering the rest of the parameter range. Setting RECOMPUTE_POINTS=1 regenerates the four proposals in memory and may change the tightest bounds between platforms.
-* identities.py uses SymPy to check algebra in Sections 9, 10 and 11, including the scalar comparison at the Landau transition.
+At fixed sound speed, the transverse motion accounts for only about 5 µs of the 2 ms lead. The paper describes how a third wavelength can help isolate this small correction.
 
-The finite verification covers chemical potentials from 9/16 through 15. The two analytic end estimates are in the paper. Global strict decrease of Gamma beyond g=109 remains a conjecture. The proof for Gamma6 gives at least two sign changes. Its numerical crossing locations are estimates.
+## When does the order reverse?
 
-## Numerical calculations
+For a harmonically confined Gross–Pitaevskii layer, write the squared frequency at small wave number as
 
-Run each file separately with Python. run.txt contains the outputs, alongside the exact arithmetic and symbolic checks. Setting OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1 is recommended. The TeX file contains all figures and can be compiled without these programs.
+$$\Omega^2=c^2q^2+\Gamma q^4+O(q^6).$$
 
-* slab.py solves the full harmonic layer on an even grid, compares long-wave coefficients with Bogoliubov frequencies, and prints the phase velocities in Section 8. Use --tex for extra plot coordinates.
-* bounds.py computes the two metric speeds, the gap and the upper and lower bounds. It also checks the large-density logarithmic slopes. Both bounds.py and tail.py import slab.py.
-* tail.py evaluates the auxiliary bound of Proposition 8.1 and the limiting weighted eigenvalue problem.
-* hermite.py independently computes the full profile in an even oscillator basis. It checks the crossing, slope, sixth-order term, and the asymptotic comparisons in Sections 5 and 11.
-* breathing.py computes the lowest even transverse frequency at zero wave number, the dilation quotient 3 + 2K/sigma^2 and the lowest quotient on the complement of the dilation, for Section 12. It imports hermite.py.
-* cigar.py computes the cylindrical comparison using two confined directions.
-* gaussian.py derives the Gaussian dispersion from the action and checks the quartic symbolically.
-* popov.py computes the standing-wave model, the two extrapolated zeros, group delays from the exact acoustic root, and the three-wavelength estimate. The specified density is the uniform background for a model prediction.
+We [express the coefficient](135.pdf#page=4) in terms of the Hellinger and Wasserstein speeds of the transverse density profile. As the coupling $g=4\pi a_s n l_z$ increases, $\Gamma$ has [exactly one zero](135.pdf#page=22),
+
+$$13.012182 < g_* < 13.012184.$$
+
+Below this threshold the shorter of two sufficiently long packets arrives first. Above it the longer one does. The same threshold determines the [Landau critical velocity](135.pdf#page=31). It equals the sound speed through $g_*$ and falls below it for $g>g_*$. The [sixth-order coefficient](135.pdf#page=31) changes sign at least once on each side.
+
+## Reproducing the results
+
+The proof combines analytic estimates at small and large coupling with interval arithmetic on a bounded range. For the computational part, run the following from the repository root with Python assertions enabled. We used Python 3.12.16.
+
+~~~sh
+cd code135
+python -m pip install -r requirements.txt
+python barrier.py
+python prove.py
+~~~
+
+A successful full run ends with `All checks passed.` The [verification log](code135/verification.txt) records the interval bounds. The [computation guide](code135/README.md) explains the four point checks, the symbolic identities and the [numerical results](code135/run.txt). Run `python popov.py` from the same directory to reproduce the flight times.
+
+The figures and bibliography are embedded in the TeX source. Run pdfLaTeX on `135.tex` until the contents and references are stable.
+
+**MSC 2020** 82B10 (Quantum equilibrium statistical mechanics).
+
