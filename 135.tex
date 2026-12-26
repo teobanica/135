@@ -1,0 +1,1882 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\setlength{\parskip}{1pt plus 1.6pt minus 0.3pt}\setlength{\emergencystretch}{2em}
+\flushbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+\linespread{1.025}
+
+\setcounter{tocdepth}{1}
+\title{Dispersion of sound in a layer of cesium atoms}
+\author{Lynx 2.2, Fable 5.2 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Bose gas in a thin layer we study the first correction to sound, $\Omega^2=c^2q^2+\Gamma q^4+\ldots$. For the Gross-Pitaevskii equation with one confined direction we prove that $\Gamma=1/4+v_H^2-c^2v_W^2$, where $v_H,v_W$ are the Hellinger and Wasserstein speeds of the transverse density profile as a function of the logarithm of the areal density. In a harmonic trap we obtain $\Gamma=-4\mu^2/135+(13/135)\log\mu+O(1)$ at strong coupling. We prove, with interval arithmetic on a bounded range, that $\Gamma$ has a unique simple zero at $13.012182<4\pi a_s n l_z<13.012184$. This is exactly where the Landau velocity starts to fall below the sound speed. The sixth-order coefficient changes sign at least twice. We also solve the Gaussian model and prove strict convexity of the acoustic branch for a range of cesium densities in a variable-width Popov model.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Imagine sending 2 long, weak wave packets across the same thin layer of cold atoms. One has twice the wavelength of the other. Which one arrives first? Can we reverse their order by changing the density or the thickness of the layer?
+
+In \cite{AL} we studied the sound law of rubidium atoms in a narrow guide, and in \cite{LA} that of cesium atoms in a plane, for the experiment of Tamura, Khlebnikov, Chen and Hung \cite{horizon}. There a particle sink drives an inward flow in a thin superfluid layer, and the outgoing long waves have velocity $v+c$ in the laboratory. A packet of finite wave number samples the group velocity instead. Here we study this next term, for a uniform layer at rest.
+
+Let $l_z$ be the oscillator length of the confined direction and $\omega_z$ its frequency. For a wave of wave number $k$ and frequency $\omega$ in the plane put $q=kl_z$ and $\Omega=\omega/\omega_z$. We write
+\[
+ \Omega^2=c^2q^2+\Gamma q^4+\Gamma_6q^6+\ldots,\qquad
+ \Omega=cq+\beta q^3+\ldots,\qquad \beta=\frac{\Gamma}{2c}.
+\]
+The group velocity is $c+3\beta q^2+O(q^4)$, so for sufficiently long waves the shorter packet arrives first when $\Gamma>0$. For the planar Gross-Pitaevskii equation Bogoliubov's law \cite{Bog} is
+\[
+ \Omega^2=c^2q^2+q^4/4,\qquad\text{hence}\qquad \Gamma=1/4.
+\]
+
+A layer has a thickness, and it can breathe as the wave passes. In an elongated cloud this effect is known to reverse the sign. For a Thomas-Fermi cylinder of radius $R$, Zaremba \cite{Zar} found the speed $c^2=\mu/2$ and Stringari \cite{Str} the next term,
+\[
+ \Omega^2=c^2q^2(1-q^2R^2/48).
+\]
+Kamchatnov and Shchesnovich \cite{KS} found a change of sign in a Gaussian model, and Fedichev and Shlyapnikov \cite{FS} a critical velocity below $c$.
+
+In the plane, Huang, Makarov and Velarde \cite{HMV} derived a Kadomtsev-Petviashvili equation with positive dispersion from the 3D equation, with a frozen Gaussian profile and coefficient $1/(8c)$. Salasnich, Parola and Reatto \cite{SPR} let the Gaussian width follow the density. For a dipolar gas in a slab, Santos, Shlyapnikov and Lewenstein \cite{SSL} studied the lowest branch at small and at large wave number.
+
+For a cylindrical trap with a general local equation of state, Cr\'epin, Leyronas and Chevy \cite{CLC} obtained a negative hydrodynamic correction. Their integral is our transport term $-c^2v_W^2$. In the full Gross-Pitaevskii equation the deformation of the profile also contributes a positive term. Shammass et al.\ \cite{Sh} measured a minimum of the group velocity in an elongated gas. Here we ask when the phase velocity in a layer first drops below its limit at long wavelengths.
+
+We consider the equation
+\[
+ i\partial_t\psi=(-\Delta/2+V(z)+4\pi(a_s/l_z)|\psi|^2)\psi
+\]
+in oscillator units, with $V$ even and confining. For physical areal density $n$ the uniform layer in these units is
+\[
+ \sqrt{n l_z^2}\,\phi(z)e^{-i\mu t}
+\]
+with $\phi>0$ of norm 1. The coupling is
+\[
+ g=4\pi a_sn\,l_z,
+\]
+and we put $\rho=\phi^2$ and $N(z)=\int_{-\infty}^z\rho$, and use a dot for $d/d\log n$.
+
+\begin{samepage}
+\begin{introthm}
+For every $g>0$ the square of the lowest Bogoliubov frequency is analytic in $q^2$ near zero. Its expansion is $\Omega^2=c^2q^2+\Gamma q^4+\ldots$ with $c^2=\dot\mu$ and
+\[
+ \Gamma=\frac14+v_H^2-c^2v_W^2,\qquad
+ v_H^2=\frac14\int_{\mathbb R}\frac{\dot\rho^2}{\rho}\,dz,\qquad
+ v_W^2=\int_{\mathbb R}\frac{\dot N^2}{\rho}\,dz.
+\]
+These are the squared speeds of the curve $\log n\to\rho$ in the Hellinger and Wasserstein distances.
+\end{introthm}
+\end{samepage}
+
+The constant $1/4$ is the quantum pressure of the plane. The Hellinger term is the cost of deforming the profile along the wave, and the Wasserstein term is the inertia of the transverse flow. Only the family of equilibrium profiles enters.
+
+Let $e_2$ be the lowest even excitation energy of $H_0=-\partial_z^2/2+V+g\rho-\mu$, and $\sigma^2=\int z^2\rho$.
+
+\begin{samepage}
+\begin{introthm}
+For every $g>0$ we have
+\[
+ v_H^2\Big(1-\frac{2c^2}{e_2}\Big)\leq\Gamma-\frac14\leq v_H^2-c^2\dot\sigma^2 .
+\]
+In particular $\Gamma\geq1/4$ when $2c^2\leq e_2$. For $V=z^2/2$, as $g\to0$,
+\[
+ \Gamma=\frac14+\frac{S}{8\pi}g^2+O(g^3),\qquad
+ S=2\,{\rm Li}_2\Big(\frac{2-\sqrt3}{4}\Big)-\log^2(8-4\sqrt3)\simeq0.13148 .
+\]
+Thus the profile initially raises the coefficient above the planar value.
+\end{introthm}
+\end{samepage}
+
+For a family of dilations the upper bound is attained. The Thomas-Fermi parabola moves by dilation and has finite Wasserstein speed, but its Hellinger speed is infinite. To find the next term we estimate the response of the full profile at the edge.
+
+\begin{samepage}
+\begin{introthm}
+For $V=z^2/2$ the full profile satisfies
+\[
+ \Gamma=-\frac{4\mu^2}{135}+\frac{13}{135}\log\mu+O(1)
+\]
+as $g\to\infty$. Moreover $\Gamma<0$ for $g\geq100$, and $\Gamma$ is strictly decreasing for all sufficiently large $g$.
+\end{introthm}
+\end{samepage}
+
+For a breathing Gaussian in the same trap the zero of $\Gamma$ occurs at $g\simeq11.864$ and is given by a quartic in the fourth power of the width. For the full layer we use bounds on the differential equation, with interval arithmetic over a compact range of the chemical potential. Put $v_L=\inf_{q>0}\Omega(q)/q$.
+
+\begin{samepage}
+\begin{introthm}
+For $V=z^2/2$ the coefficient $\Gamma$ has a unique global maximum at $1.58375<g_m<1.58376$ and exactly one zero $g_*$, with
+\[
+ 13.012182<g_*<13.012184,\qquad
+ \Gamma'(g_*)<0,\qquad \Gamma_6(g_*)>0 .
+\]
+For $0<g\leq g_*$ we have $v_L=c$ and $\Omega(q)>cq$ for every $q>0$. For $g>g_*$ we have $v_L<c$. Just above $g_*$ the minimizing wave number is unique and tends to zero at the transition.
+\end{introthm}
+\end{samepage}
+
+A local expansion alone would leave open the possibility of a second minimum at finite wave number. We exclude this by a bound on the transverse oscillations and a comparison of quadratic forms at every $q$. The same argument gives the sign of $\Gamma_6(g_*)$.
+
+What does this say about cesium? In the notation of \cite{LA} we have $g=\sqrt{2\pi}\,x/A$, and the layer of \cite{horizon} has $g\simeq0.6$ at its reference density. We let the Gaussian layer move with the Popov energy of \cite{LA} as a local energy density.
+
+\begin{samepage}
+\begin{introthm}
+For $26\leq A\leq31$, $0.046\leq\delta\leq0.048$ and $0.10\leq b\leq0.12$, at positive densities up to $12.5\,\mu{\rm m}^{-2}$ and $l_z=207$ nm, the variable-width Popov model has a unique stable width on the branch $L>1$. We have $\Gamma>1/4$ and $\Omega''(q)>0$ for every $q>0$.
+\end{introthm}
+\end{samepage}
+
+At $348a_0$ and the reference density, packets of wavelengths $6$ and $3\,\mu{\rm m}$ in a uniform layer at rest take about $12.41$ and $10.39$ ms to travel $15\,\mu{\rm m}$. Only about $5\,\mu{\rm s}$ of the lead is due to the transverse correction at fixed $c$. A measurement with 3 wavelengths cancels both the sound speed and the sixth-order coefficient.
+
+The paper is organized as follows. Sections 1 and 2 give the exact formula and bounds. Section 3 treats weak coupling and hydrodynamics. Sections 4 and 5 prove the large density estimates. Sections 6 and 7 study Gaussian layers and cesium. Section 8 compares the numerical results for the full profile. Section 9 locates the maximum and the zero, and Section 10 establishes the transition for the critical velocity. Section 11 proves that the sixth-order coefficient changes sign on both sides of the transition. Section 12 computes the lowest even transverse frequency at large density.
+
+\section{Sound and its first correction}
+
+Take $\hbar=m=\omega_z=1$. Let $V$ be a continuous even function on $\mathbb R$ with $V(z)\to\infty$ as $|z|\to\infty$, and $H=-\partial_z^2/2+V$. The harmonic layer is $V=z^2/2$. With $\gamma=4\pi a_s/l_z$ we consider
+\[
+ i\partial_t\psi=\Big(-\frac12\Delta+V(z)\Big)\psi+\gamma|\psi|^2\psi
+\]
+on $\mathbb R^2\times\mathbb R$. For a uniform layer of areal density $n$ only $g=\gamma n$ matters.
+
+\begin{samepage}
+\begin{defn}
+For $g\geq0$ let $\phi$ be the positive minimizer of $\langle f,Hf\rangle+(g/2)\int f^4$ among real functions of norm $1$. Let $e(g)$ be the minimum and $\mu(g)$ the multiplier in $H\phi+g\phi^3=\mu\phi$. Put $\rho=\phi^2$ and
+\[
+ H_0=H+g\rho-\mu,\qquad H_2=H_0+2g\rho .
+\]
+A dot denotes $d/d\log n=g\,d/dg$, and $c^2=\dot\mu$.
+\end{defn}
+\end{samepage}
+
+The minimizer exists, is unique and even, see Lieb, Seiringer and Yngvason \cite{LSY}. It is the ground state of $H+g\rho$, so $H_0\geq0$ with kernel spanned by $\phi$. For $g>0$ we have $H_2>0$. Both operators have compact resolvent. The linearization of the constrained equation is invertible, as in Section 6 of \cite{LA}, so $\phi$ and $\mu$ are analytic in $g$, including at $g=0$.
+
+\begin{samepage}
+\begin{lem}\label{static}
+For $g>0$ we have $H_2(\dot\phi+\phi/2)=c^2\phi$ and $\dot\phi\perp\phi$. In particular
+\[
+ c^2=\frac{1}{2\langle\phi,H_2^{-1}\phi\rangle}>0 .
+\]
+The strict inequality holds at every positive density.
+\end{lem}
+\end{samepage}
+\begin{proof}
+Differentiating $H\phi+g\phi^3=\mu\phi$ gives $H_2\dot\phi=c^2\phi-g\phi^3$. Also $H_2\phi=2g\phi^3$. Adding half of this gives the first claim, and $\dot\phi\perp\phi$ follows from the normalization. Pairing $\dot\phi+\phi/2=c^2H_2^{-1}\phi$ with $\phi$ gives the formula.
+\end{proof}
+
+Write $\psi=\sqrt n\,e^{-i\mu t}(\phi+a+ib)$ with $a,b$ real and small. To first order
+\[
+ \partial_ta=\Big(H_0-\frac12\Delta_r\Big)b,\qquad
+ -\partial_tb=\Big(H_2-\frac12\Delta_r\Big)a,
+\]
+where $\Delta_r$ acts in the plane. For a wave of wave number $q$ in the plane put $\varepsilon=q^2/2$. Then $\partial_t^2b=-(H_2+\varepsilon)(H_0+\varepsilon)b$. We define the frequency by a positive operator, using its compact inverse to handle the domains.
+
+\begin{samepage}
+\begin{defn}
+For $q>0$ and $\varepsilon=q^2/2$ let $\Omega(q)^2$ be the lowest eigenvalue of
+\[
+ (H_0+\varepsilon)^{1/2}(H_2+\varepsilon)(H_0+\varepsilon)^{1/2}.
+\]
+The product is understood in the sense of quadratic forms, with inverse $(H_0+\varepsilon)^{-1/2}(H_2+\varepsilon)^{-1}(H_0+\varepsilon)^{-1/2}$.
+\end{defn}
+\end{samepage}
+
+Indeed the equation for $b$ is equivalent, by $f=(H_0+\varepsilon)b$, to $(H_2+\varepsilon)f=\Omega^2(H_0+\varepsilon)^{-1}f$. The zero mode at $q=0$ is a change of phase. The following theorem gives the first 2 terms, with all transverse modes.
+
+\begin{samepage}
+\begin{thm}\label{formula}
+Fix $g>0$. There are $\varepsilon_0>0$ and an analytic function $\Lambda$ on $(-\varepsilon_0,\varepsilon_0)$ such that $\Omega(q)^2=\varepsilon\Lambda(\varepsilon)$ for $0<\varepsilon<\varepsilon_0$. With $H_0^{-1}$ the inverse on the orthogonal complement of $\phi$,
+\[
+ \Lambda(0)=2c^2,\qquad
+ \Lambda'(0)=1+4\|\dot\phi\|^2-8c^2\langle\dot\phi,H_0^{-1}\dot\phi\rangle .
+\]
+Consequently $\Omega^2=c^2q^2+\Gamma q^4+O(q^6)$ with $\Gamma=1/4+\|\dot\phi\|^2-2c^2\langle\dot\phi,H_0^{-1}\dot\phi\rangle$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+Let $P$ be the projection on $\phi$ and $e_1>0$ the next eigenvalue of $H_0$. For $\varepsilon>-e_1$ let $R_\varepsilon$ be the inverse of $H_0+\varepsilon$ on $\phi^\perp$, extended by zero on $\phi$, so that $(H_0+\varepsilon)^{-1}=P/\varepsilon+R_\varepsilon$ for $\varepsilon\neq0$. Put $B_\varepsilon=(H_2+\varepsilon)^{-1}$ and
+\[
+ T_\varepsilon=B_\varepsilon^{1/2}(P+\varepsilon R_\varepsilon)B_\varepsilon^{1/2}.
+\]
+This is an analytic family of compact self-adjoint operators near $\varepsilon=0$. For $\varepsilon>0$ write $X=(H_0+\varepsilon)^{-1/2}B_\varepsilon^{1/2}$. The inverse of the operator in the definition is $XX^*$, and $X^*X=T_\varepsilon/\varepsilon$. Thus $\Omega(q)^2=\varepsilon/\tau(\varepsilon)$ with $\tau(\varepsilon)$ the largest eigenvalue of $T_\varepsilon$.
+
+At $\varepsilon=0$ the operator $T_0$ has rank one, with eigenvalue $\tau_0=\langle\phi,B_0\phi\rangle=1/(2c^2)$ by Lemma~\ref{static}. By analytic perturbation theory \cite{Kato} the largest eigenvalue $\tau(\varepsilon)$ is simple and analytic near zero. Put $\Lambda=1/\tau$.
+
+If $f$ is an eigenvector of $T_\varepsilon$ for $\tau$, then $y=B_\varepsilon^{1/2}f$ satisfies $B_\varepsilon(P+\varepsilon R_\varepsilon)y=\tau y$, that is, $(\tau-\varepsilon B_\varepsilon R_\varepsilon)y=\langle\phi,y\rangle B_\varepsilon\phi$. For small $\varepsilon$ the operator on the left is invertible and $\langle\phi,y\rangle\neq0$. Pairing with $\phi$ gives the scalar equation
+\[
+ 1=\big\langle\phi,(\tau-\varepsilon B_\varepsilon R_\varepsilon)^{-1}B_\varepsilon\phi\big\rangle .
+\]
+Expanding, $\tau=\langle\phi,B_\varepsilon\phi\rangle+(\varepsilon/\tau)\langle\phi,B_\varepsilon R_\varepsilon B_\varepsilon\phi\rangle+O(\varepsilon^2)$. With $\chi=H_2^{-1}\phi$ this gives
+\[
+ \tau'(0)=-\|\chi\|^2+2c^2\langle\chi,R_0\chi\rangle .
+\]
+By Lemma~\ref{static}, $\chi=(\phi/2+\dot\phi)/c^2$, so $\|\chi\|^2=(1/4+\|\dot\phi\|^2)/c^4$ and $R_0\chi=H_0^{-1}\dot\phi/c^2$. Since $\Lambda'(0)=-\tau'(0)/\tau_0^2$, the formula follows. Finally $\varepsilon\Lambda(\varepsilon)=c^2q^2+\Lambda'(0)q^4/4+O(q^6)$.
+\end{proof}
+
+In terms of the excited states $H_0\phi_j=e_j\phi_j$ the theorem reads
+\[
+ \Gamma=\frac14+\sum_{j\geq1}\langle\dot\phi,\phi_j\rangle^2\Big(1-\frac{2c^2}{e_j}\Big),
+\]
+and only even $j$ contribute. A mode with nonzero overlap lowers $\Gamma$ exactly when its energy is below $2c^2$.
+
+\section{Fisher and Wasserstein speeds}
+
+The inverse of $H_0$ can be computed in closed form. This turns the formula of Theorem~\ref{formula} into a statement on the density profiles alone.
+
+\begin{samepage}
+\begin{lem}\label{ground}
+Let $u$ be real with $\langle u,\phi\rangle=0$ and put $F(z)=\int_{-\infty}^z\phi u$. Then
+\[
+ \langle u,H_0^{-1}u\rangle=2\int_{\mathbb R}\frac{F^2}{\rho}\,dz .
+\]
+In particular the integral on the right is finite.
+\end{lem}
+\end{samepage}
+\begin{proof}
+For $f=\phi h$ with $h$ smooth and $h'$ of compact support, integration by parts and $H_0\phi=0$ give $\langle f,H_0f\rangle=\frac12\int\rho h'^2$. Such $f$ form a core for the quadratic form, up to multiples of $\phi$, which change neither side below. Since $F$ vanishes at both ends, $\langle u,f\rangle=-\int Fh'$. Hence
+\[
+ \langle u,H_0^{-1}u\rangle=\sup_f\big(2\langle u,f\rangle-\langle f,H_0f\rangle\big)
+ =\sup_h\int\Big(-2Fh'-\frac12\rho h'^2\Big)dz .
+\]
+The integrand is at most $2F^2/\rho$, with equality for $h'=-2F/\rho$. Truncating this choice and using monotone convergence gives the claim.
+\end{proof}
+
+For $u=\dot\phi$ we have $2\phi\dot\phi=\dot\rho$, so $F=\dot N/2$, where $N(z)=\int_{-\infty}^z\rho$ is the fraction of atoms below height $z$. We obtain the following theorem.
+
+\begin{samepage}
+\begin{thm}\label{metric}
+For every $g>0$,
+\[
+ \Gamma=\frac14+\frac14\int_{\mathbb R}\frac{\dot\rho^2}{\rho}\,dz-c^2\int_{\mathbb R}\frac{\dot N^2}{\rho}\,dz .
+\]
+The $2$ integrals give the contributions of deformation and transverse motion.
+\end{thm}
+\end{samepage}
+\begin{proof}
+We have $\|\dot\phi\|^2=\int\dot\rho^2/(4\rho)$, and Lemma~\ref{ground} gives $2\langle\dot\phi,H_0^{-1}\dot\phi\rangle=\int\dot N^2/\rho$. Substitute in Theorem~\ref{formula}.
+\end{proof}
+
+Both integrals are squared speeds of the curve $\log n\to\rho$. The first one, $v_H^2$, is one quarter of the Fisher information, and is the squared speed for the Hellinger distance. Our squared distance is $\int(\sqrt{\rho_1}-\sqrt{\rho_2})^2$. For the second, let $Z(p)$ be the height below which a fraction $p$ of the atoms lies, $N(Z(p))=p$. Then $\dot N+\rho\dot Z=0$ and
+\[
+ v_W^2=\int_{\mathbb R}\frac{\dot N^2}{\rho}\,dz=\int_0^1\dot Z(p)^2\,dp .
+\]
+Here $\dot Z$ varies continuously in $L^2(0,1)$. Indeed the implicit formula gives pointwise continuity, and the reduced inverse gives continuity of the squared norm. Pointwise convergence and boundedness in $L^2$ give weak convergence, which becomes strong by convergence of the norms. Integrating $\dot Z$ in the parameter now justifies differentiation in $L^2$. The moments are finite since outside any sufficiently large compact set the stationary equation gives exponential decay by comparison.
+
+Thus $v_W^2$ is the squared speed for the quadratic Wasserstein distance, with $W_2^2=\int_0^1(Z_1-Z_2)^2dp$. In the sense of Benamou and Brenier \cite{BB} and Otto \cite{Otto} it is the least kinetic energy of a transverse flow producing $\dot\rho$. The same 2 quantities appear in the description of the Schr\"odinger equation by von Renesse \cite{vR}. The function $\xi=\dot Z=-\dot N/\rho$ is the displacement of the atoms at height $z$ per unit of $\log n$.
+
+\begin{samepage}
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=5.2cm,>=stealth,font=\small]
+ \draw[->] (0,0) to (4.45,0) node[right] {$z$};
+ \draw[->] (0,0) to (0,.86);
+ \foreach \x in {1,2,3,4}{\draw (\x,.012) to (\x,-.012) node[below] {$\x$};}
+ \foreach \y in {0.2,0.4,0.6}{\draw (.03,\y) to (-.03,\y) node[left] {$\y$};}
+ \draw[blue!70!black,thick,dashed] (0,0) to (2.9,.8292);
+ \draw[brown!70!black,thick,densely dotted] plot coordinates {(0.00,0.2774) (0.20,0.2757) (0.40,0.2709) (0.60,0.2627) (0.80,0.2512) (1.00,0.2363) (1.20,0.2180) (1.40,0.1962) (1.60,0.1712) (1.80,0.1435) (2.00,0.1143) (2.20,0.0853) (2.40,0.0589) (2.60,0.0371) (2.80,0.0211) (3.00,0.0108) (3.20,0.0049) (3.40,0.0020) (3.60,0.0007) (3.80,0.0002) (4.00,0.0001) (4.20,0.0000)};
+ \draw[magenta!85!black,very thick] plot coordinates {(0.00,0.0000) (0.20,0.0647) (0.40,0.1291) (0.60,0.1929) (0.80,0.2557) (1.00,0.3170) (1.20,0.3759) (1.40,0.4318) (1.60,0.4833) (1.80,0.5295) (2.00,0.5692) (2.20,0.6017) (2.40,0.6267) (2.60,0.6446) (2.80,0.6560) (3.00,0.6622) (3.20,0.6641) (3.40,0.6630) (3.60,0.6597) (3.80,0.6547) (4.00,0.6488) (4.20,0.6420)};
+ \node[magenta!75!black] at (3.75,.72) {$\xi(z)$};
+ \node[blue!70!black] at (2.2,.79) {$(\dot\sigma/\sigma)z$};
+ \node[brown!60!black] at (1.52,.115) {$\rho(z)$};
+\end{tikzpicture}
+
+\small Displacement field at $g=13.0122$ for the harmonic layer, the dilation of the same\\
+rate of the mean square width, and the density profile.
+\end{center}
+\end{samepage}
+
+With 2 confined directions Theorem~\ref{formula} holds with the same proof. For the transport term put $\chi=(H_0^{-1}\dot\phi)/\phi$. The ground state transform gives $-\nabla\cdot(\rho\nabla\chi)=\dot\rho$. Among the fields $\xi$ with $-\nabla\cdot(\rho\xi)=\dot\rho$ the gradient $\nabla\chi$ has the least kinetic energy $\int\rho|\xi|^2$, since any other one differs from it by a field which is divergence-free for the weight $\rho$. Thus $v_W^2=\int\rho|\nabla\chi|^2$.
+
+Coming back to the layer, the displacement also gives a simple lower bound on $v_W$ by testing against a change of scale.
+
+\pagebreak[2]
+\begin{samepage}
+\begin{thm}\label{bounds}
+Let $e_2$ be the lowest eigenvalue of $H_0$ on even functions orthogonal to $\phi$, and $\sigma^2=\int z^2\rho$. For every $g>0$,
+\[
+ v_H^2\Big(1-\frac{2c^2}{e_2}\Big)\leq\Gamma-\frac14\leq v_H^2-c^2\dot\sigma^2 .
+\]
+Equality holds on the right if and only if the displacement $\xi$ is linear in $z$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+Since $\dot\phi$ is even and orthogonal to $\phi$, we have $\langle\dot\phi,H_0^{-1}\dot\phi\rangle\leq\|\dot\phi\|^2/e_2$. This gives the left inequality. For the right one take $h=az^2$ in the variational formula of Lemma~\ref{ground}. Then $2\langle\dot\phi,\phi h\rangle=a\int\dot\rho z^2=2a\sigma\dot\sigma$ and $\frac12\int\rho h'^2=2a^2\sigma^2$. The best $a$ gives $\langle\dot\phi,H_0^{-1}\dot\phi\rangle\geq\dot\sigma^2/2$, that is, $v_W^2\geq\dot\sigma^2$. Equality requires that the optimal $h'=\xi$ be a multiple of $z$.
+\end{proof}
+
+The left bound replaces all contributing energies by the even gap. The right bound keeps a single collective motion, the dilation. In a harmonic trap all its ingredients except $v_H$ come from the function $e(g)$.
+
+\begin{samepage}
+\begin{prop}\label{virial}
+Let $V=z^2/2$ and $E_{int}=ge'(g)=(g/2)\int\phi^4$. Then
+\[
+ \mu=e+E_{int},\qquad \sigma^2=e-\frac{E_{int}}2,\qquad
+ 2\sigma\dot\sigma=\frac{3E_{int}-c^2}{2},\qquad
+ v_H^2\leq\frac{2E_{int}-c^2}{2e_2}.
+\]
+In particular the speed of deformation is bounded in terms of the energy curve and the even gap.
+\end{prop}
+\end{samepage}
+\begin{proof}
+The first identity is $\mu=d(ne)/dn$. Scaling $\phi$ to $\sqrt\lambda\,\phi(\lambda z)$ in the energy gives the virial identity $2E_{kin}-2E_{pot}+E_{int}=0$, with $E_{pot}=\sigma^2/2$, hence the second one. Since $c^2=2ge'+g^2e''$, differentiating gives the third. Finally
+\[
+ e_2\|\dot\phi\|^2\leq\langle\dot\phi,H_0\dot\phi\rangle
+ =\langle\dot\phi,H_2\dot\phi\rangle-2g\int\rho\dot\phi^2\leq-g\int\phi^3\dot\phi=-\frac{g^2e''}{2},
+\]
+by Lemma~\ref{static}, and $-g^2e''=2E_{int}-c^2$.
+\end{proof}
+
+In particular $c^2\leq2E_{int}$. The speed is lower than its value at frozen profile.
+
+\section{Weak coupling and the Thomas-Fermi regime}
+
+In this section $V=z^2/2$. At small $g$ the profile is close to the oscillator ground state $\phi_0$, and the response $\dot\phi$ can be computed in the Hermite basis $\phi_j$. The overlaps are those of Section 6 of \cite{LA}.
+
+\begin{samepage}
+\begin{thm}\label{weak}
+For $V=z^2/2$, as $g\to0$,
+\[
+ \Gamma=\frac14+\frac{S}{8\pi}g^2+O(g^3),\qquad
+ S=\sum_{m\geq1}\frac{\binom{2m}{m}}{m^2\,16^m}=2\,{\rm Li}_2\Big(\frac{2-\sqrt3}{4}\Big)-\log^2(8-4\sqrt3).
+\]
+The leading correction is strictly positive.
+\end{thm}
+\end{samepage}
+\begin{proof}
+By analyticity $\phi=\phi_0+g\psi_1+O(g^2)$ in the form norm, and the equation at first order gives $(H-1/2)\psi_1=-\phi_0^3+\langle\phi_0,\phi_0^3\rangle\phi_0$. Thus $\dot\phi=g\psi_1+O(g^2)$ with
+\[
+ \|\psi_1\|^2=\sum_{m\geq1}\frac{\langle\phi_{2m},\phi_0^3\rangle^2}{(2m)^2}
+ =\sum_{m\geq1}\frac{1}{4m^2}\cdot\frac{\binom{2m}{m}}{2\pi\,16^m}=\frac{S}{8\pi},
+\]
+by the overlaps $\langle\phi_{2m},\phi_0^3\rangle^2=(2m)!/(2\pi\,16^m\,m!^2)$. Moreover $c^2=O(g)$ and $H_0^{-1}$ is bounded on the complement of $\phi$, uniformly for small $g$. Hence the last term of Theorem~\ref{formula} is $O(g^3)$.
+
+For the closed form we include the calculation, a special case of the binomial identity in \cite{MT}, see also \cite{Boy}. We have $\sum_{m\geq1}\binom{2m}{m}t^m/m=-2\log((1+\sqrt{1-4t})/2)$ for $0\leq t\leq1/4$. Dividing by $t$, integrating up to $1/16$ and substituting $u=(1+\sqrt{1-4t})/2$, with $dt/t=du/u-du/(1-u)$, gives
+\[
+ S=2\int_{u_0}^1\frac{\log u}{u}\,du-2\int_{u_0}^1\frac{\log u}{1-u}\,du
+ =-\log^2u_0+2\,{\rm Li}_2(1-u_0),\qquad u_0=\frac{2+\sqrt3}{4}.
+\]
+Since $u_0(8-4\sqrt3)=1$ this is the stated value.
+\end{proof}
+
+The term $m=1$ is the breathing mode and equals $1/8$. All the higher modes together add $5\%$. The number $8-4\sqrt3$ is the one of Theorem B of \cite{LA}, and the sum over $m$ with one power of $m$ less is the sum of Tacla and Caves \cite{TC}. Their later calculation of a Schmidt weight \cite{TC2} also contains the squared denominator. In the disk case their $\!{}_4F_3(1,1,1,3/2\,;\,2,2,2\,;\,1/4)$ equals $8S$, by shifting the index. Here $S$ enters the dispersion through the norm of the transverse response. In the variables of \cite{LA} the theorem reads $\Gamma=1/4+(S/4)(x/A)^2+\ldots$, and numerically $(\Gamma-1/4)/g^2=0.00514$ at $g=0.025$, against $S/(8\pi)=0.00523$.
+
+\medskip
+
+In the Thomas-Fermi approximation the profile is $\rho=3(1-z^2/R^2)/(4R)$ on $[-R,R]$, with $R^2=2\mu$ and $R^3=3g/2$. Stringari \cite{Str} found $c^2=2\mu/3$ in this regime. We first compute the next term in hydrodynamics. With $u=z/R$ and local speed $c_{loc}^2=\mu-z^2/2$, a density wave $f(u)\cos(q\cdot r-\Omega t)$ satisfies $2\Omega^2f=-((1-u^2)f')'+t(1-u^2)f$ with $t=q^2R^2$.
+
+\begin{samepage}
+\begin{prop}\label{legendre}
+The lowest eigenvalue with regular endpoints of $-\partial_u(1-u^2)\partial_u+t(1-u^2)$ on $(-1,1)$ is
+\[
+ \lambda_0(t)=\frac{2t}{3}-\frac{2t^2}{135}-\frac{4t^3}{8505}+O(t^4).
+\]
+Thus hydrodynamics gives $c^2=R^2/3$, $\Gamma=-4\mu^2/135$ and $\Gamma_6=-16\mu^3/8505$ in the slab.
+\end{prop}
+\end{samepage}
+\begin{proof}
+The perturbation is bounded, so $\lambda_0$ is analytic. The unperturbed eigenfunctions are the Legendre polynomials $P_l$, with eigenvalues $l(l+1)$ and $\|P_l\|^2=2/(2l+1)$. Since $1-u^2=\frac23(P_0-P_2)$, the first order term is $2t/3$ and only $P_2$ contributes at second order, by $-(4/45)t^2/6$. The cubic term is $(4/45)(10/21-2/3)t^3/6^2$, since the diagonal element of $1-u^2$ in the normalized second mode is $10/21$. This also follows from the oblate spheroidal eigenvalue $\lambda_0^0(-t)$ in \cite{DLMF}.
+\end{proof}
+
+The value $1/45$ should be compared with $1/48$ for the cylinder. Both transport terms can be computed directly in any number $D$ of confined directions.
+
+\begin{samepage}
+\begin{prop}\label{dilation}
+Suppose that the profiles are $\rho(z)=R^{-D}Q(z/R)$ with a fixed $Q$ on $\mathbb R^D$ and $R$ depending on $n$. Then $\xi=(\dot R/R)z$ and $v_W^2=\dot\sigma^2=(\dot R/R)^2\sigma^2$. For the Thomas-Fermi profile in a harmonic trap,
+\[
+ c^2v_W^2=\frac{D}{(D+2)^3(D+4)}\,R^4 .
+\]
+Here $\sigma^2$ denotes the mean squared distance from the origin.
+\end{prop}
+\end{samepage}
+\begin{proof}
+A dilation moves the atom at $z$ to $(1+\dot R/R\,d\log n)z$, and this is a potential flow. For $Q$ proportional to $1-|u|^2$ on the unit ball we have $\mu=R^2/2$ and $n$ proportional to $R^{D+2}$, so $\dot R/R=1/(D+2)$ and $c^2=R^2/(D+2)$. Also $\sigma^2=DR^2/(D+4)$.
+\end{proof}
+
+For $D=1$ this is $R^4/135=4\mu^2/135$, and for $D=2$ it is $R^4/192$, that is, $c^2R^2/48$.
+There is a direct connection with the cylindrical hydrodynamic calculation of Cr\'epin, Leyronas and Chevy \cite{CLC}. Write $P(r),n(r)$ for pressure and volume density, $P_c,n_c$ for central values and $\omega_\perp$ for the transverse trap frequency.
+
+The identity $P'=-m\omega_\perp^2rn$ gives the line density $n_1=2\pi P_c/(m\omega_\perp^2)$ and normalized radial cumulative mass $F=1-P/P_c$. Differentiating with respect to $\log n_1$ at fixed $r$, using $\partial_\mu P=n$, gives $\dot F=P/P_c-n/n_c$. Thus with $c_1^2=P_c/(mn_c)$,
+\[
+ v_W^2=\int\frac{\dot F^2}{F'}\,dr=
+ \frac{c_1^2}{n_c\omega_\perp^2}
+ \int\frac{(n-n_cP/P_c)^2}{nr}\,dr=\alpha R_\perp^2
+\]
+in their notation. The integrals are over the occupied radii. Indeed the increasing map of radii, preserving angles, is optimal since the cost is bounded below by the squared radial difference. Their correction is exactly $-c_1^2v_W^2$.
+
+For the sharp parabola only the transport calculation applies. The Hellinger integral diverges. Near an edge $\dot\rho^2/\rho$ behaves as $1/(6s)$ at distance $s$, cut off at the scale $R^{-1/3}$ of the boundary layer. This suggests $v_H^2\simeq(1/18)\log\mu$.
+
+\begin{samepage}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$g$ & $\mu$ & $c^2/\mu$ & $v_W^2/R^2$ & $v_H^2$ & $\Gamma/\mu^2$\\
+\midrule
+30 & 6.362 & 0.6597 & 0.02032 & 0.0909 & $-0.01839$\\
+120 & 15.957 & 0.6654 & 0.02181 & 0.1402 & $-0.02750$\\
+500 & 41.282 & 0.6664 & 0.02214 & 0.1920 & $-0.02926$\\
+800 & 56.468 & 0.6665 & 0.02218 & 0.2092 & $-0.02942$\\
+\midrule
+limit & & $2/3$ & $1/45$ & & $-4/135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+The table is computed by \texttt{bounds.py} on a grid. The last row has $1/45=0.02222$ and $4/135=0.02963$. Between $g=120$ and $800$ the slope of $v_H^2$ in $\log\mu$ is $0.055$, and that of $\Gamma+4\mu^2/135$ is $0.096$. The next 2 sections explain both slopes. For the boundary layer and the energy see Gallo and Pelinovsky \cite{GP1,GP2} and Gallo \cite{Gal}. Here we also need the response of the profile to changes of $g$.
+
+\section{Dilation of the full profile}
+
+We return to the Gross-Pitaevskii equation with $V=z^2/2$. We use $R=\sqrt{2\mu}$ for the turning point of the full problem and $T=(3g/2)^{1/3}$ for the radius of the Thomas-Fermi parabola. The latter grows at the rate $\dot T/T=1/3$. How much of the change in $\phi$ is accounted for by a dilation at this rate?
+
+Put $B=H_2$, $K=\|\phi'\|^2/2$, $I=E_{int}$ and
+\[
+ u=\dot\phi,\qquad s=u+\phi/2,\qquad d=-\phi/2-z\phi',\qquad r=u-d/3 .
+\]
+Thus $d$ is the derivative at $t=0$ of $e^{-t/2}\phi(e^{-t}z)$. Both $d$ and $r$ are orthogonal to $\phi$. We measure the remainder $r$ by the 2 positive quantities
+\[
+ A_r=\langle r,Br\rangle,\qquad J_r=2\langle r,H_0^{-1}r\rangle .
+\]
+The following identities hold at every positive density.
+
+\begin{samepage}
+\begin{lem}
+With the above notation we have
+\[
+ Br=(c^2-2\mu/3)\phi-\frac23\phi'',\qquad
+ A_r=-\frac23\langle r,\phi''\rangle .
+\]
+The sound speed and the Wasserstein speed satisfy
+\[
+ c^2=\frac{2\mu}{3}-\frac49K-2A_r,\qquad
+ v_W^2=\frac{2\mu}{45}-\frac{62}{135}K+\frac{A_r}3+J_r .
+\]
+In particular $c^2<2\mu/3$ for all $g>0$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+The integrations by parts below can be made with cutoffs. Indeed $\phi$ and its first 2 derivatives in $g$ belong to the domains of all powers of the harmonic oscillator. Start with their equations and the form domain, which in dimension one embeds into $L^\infty$. The equations then give membership in the operator domain. Iterate using the characterization of the domain of $H^k$ by $z^i f^{(j)}\in L^2$ for $i+j\leq 2k$, obtained from the creation and annihilation operators. These domains are closed under products by the product rule and the Sobolev inequality.
+
+Differentiation in $z$ gives $B\phi'=-z\phi$, so $B(z\phi')=-z^2\phi-\phi''$. Since $B\phi=2g\rho\phi$, we obtain
+\[
+ Bd=(-2\mu+2z^2+g\rho)\phi .
+\]
+Subtract one third of this from $Bu=c^2\phi-g\rho\phi$ and use the stationary equation. This proves the formula for $Br$, and pairing with $r$ gives the one for $A_r$. Now $Bs=c^2\phi$ by Lemma~\ref{static}, so $\langle s,Br\rangle=0$. Since $\langle d,\phi''\rangle=2K$, we have
+\[
+ \langle s,\phi''\rangle=-K+2K/3-3A_r/2,\qquad
+ \frac12(c^2-2\mu/3)=\frac23\langle s,\phi''\rangle .
+\]
+This gives the first speed. By Proposition~\ref{virial} and $\sigma^2=2K+I$ we get
+\[
+ I=\frac{2\mu-4K}{5},\qquad
+ \sigma^2=\frac{2\mu+6K}{5},\qquad
+ \sigma\dot\sigma=\frac{3I-c^2}{4}=\frac{2\mu}{15}-\frac{22K}{45}+\frac{A_r}2 .
+\]
+
+For $f\perp\phi$ write $\xi_f(z)=-\frac{2}{\rho(z)}\int_{-\infty}^z\phi f$. By Lemma~\ref{ground}, $\int\rho\xi_r^2=J_r$. A dilation gives $\xi_d=z$, so the displacement of Section 2 is $\xi_u=z/3+\xi_r$. Testing $(\rho\xi_u)'=-2\phi u$ against $z^2$ gives $\int z\rho\xi_u=\sigma\dot\sigma$. Thus
+\[
+ \int z\rho\xi_r=\sigma\dot\sigma-\sigma^2/3=-8K/9+A_r/2 .
+\]
+Expanding $v_W^2=\int\rho(z/3+\xi_r)^2$ gives the second speed.
+\end{proof}
+
+We next give a lower bound for the profile around $R$. It will serve twice, first to locate all possible zeros of $\Gamma$ in a finite interval, then to control the response at large $g$. Put
+\[
+ M=R^{2/3},\qquad \alpha=R^{-4/3},\qquad p=\frac{\mu-z^2/2}{M}.
+\]
+A change of order one in $p$ near $R$ corresponds to a change of order $R^{-1/3}$ in $z$.
+
+\begin{samepage}
+\begin{lem}\label{barrier}
+If $\alpha\leq1/9$, then $\sqrt g\,\phi(z)\geq\sqrt M\,S(p)$ with
+\[
+ S(p)=
+ \begin{cases}
+ 0 & p\leq-1,\\
+ \dfrac{\sqrt3}{2}\Big(\dfrac{1+p}{2}\Big)^{4/3} & -1<p<1,\\
+ \sqrt{p-1/4} & p\geq1 .
+ \end{cases}
+\]
+In particular $3g\rho+z^2/2-\mu\geq 7M/20$, and
+\[
+ B\geq\frac7{40}\Big(-\partial_z^2+M+|\mu-z^2/2|\Big)
+\]
+as an inequality of quadratic forms.
+\end{lem}
+\end{samepage}
+\begin{proof}
+The function $v=\sqrt g\,\phi$ solves $v''=2(v^2-Mp)v$. Since $(p')^2=M(1-2\alpha p)$ and $p''=-M\alpha$, the proposed lower bound is a subsolution if
+\[
+ (1-2\alpha p)S''-\alpha S'\geq 2(S^2-p)S.
+\]
+Here the derivatives of $S$ are in $p$. For $p\geq1$ the left hand side divided by $S$ is $-(1-\alpha/2)/(4(p-1/4)^2)\geq-4/9$, whereas the right hand side divided by $S$ is $-1/2$.
+
+For $-1<p<1$ put $y=((1+p)/2)^{1/3}$ and $b=4/3$. Divide by $S$ and multiply by $(1+p)^2$. The inequality becomes $P_\alpha(y)\geq0$ on $[0,1]$, with
+\[
+ P_\alpha(y)=(1+2\alpha)b(b-1)-(4b(b-1)+2b)\alpha y^3
+              -8y^6+16y^9-6y^{14}.
+\]
+It suffices to check $\alpha=0,1/9$ by affinity. Here are details of a rational check. For $j=0,\ldots,3$ expand $P_\alpha((j+t)/4)=\sum_{i=0}^{14}a_i t^i$. In the Bernstein basis $\binom{14}{k}t^k(1-t)^{14-k}$ its coefficients are
+\[
+ \sum_{i=0}^k a_i\frac{\binom{k}{i}}{\binom{14}{i}},\qquad k=0,\ldots,14 .
+\]
+The smallest over the 2 values of $\alpha$ and the 4 intervals is $75468545/38050725888>1/600$. This finite calculation is reproduced by \texttt{barrier.py}. The basis functions are $\geq0$ and sum to one.
+
+The pieces of $S$ agree in value and first derivative at the joins. If the ratio of the subsolution to $v$ had a maximum greater than one, at that point the second derivative of the subsolution divided by its value would exceed $v''/v$, which is impossible. At $p=1$ the same comparison applies with one-sided second derivatives. The ratio vanishes outside a compact set.
+
+Finally $3S^2-p\geq |p|$ for $|p|\geq1$. On the middle interval the expression is $1-2y^3+9y^8/4$, with minimum $1-(5/4)3^{-3/5}>7/20$. This gives both estimates.
+\end{proof}
+
+We can now decide the sign at the 2 ends of the coupling range using only the oscillator, the parabola and a Gaussian trial function.
+
+\begin{samepage}
+\begin{thm}\label{signs}
+For the full harmonic layer we have
+\[
+ \Gamma\geq\frac14\quad\text{for }0<g\leq\frac{2\sqrt{2\pi}}3,
+ \qquad
+ \Gamma<0\quad\text{for }g\geq100 .
+\]
+There are finitely many zeros of $\Gamma$ on $(0,\infty)$ and an odd number of sign changes.
+\end{thm}
+\end{samepage}
+\begin{proof}
+The minimum $e(g)$ is concave in $g$ and $e'(0)=1/(2\sqrt{2\pi})$ by the oscillator ground state. Thus $I\leq g/(2\sqrt{2\pi})$ and $\mu=e+I\leq1/2+g/\sqrt{2\pi}$. By the min-max principle on even functions, $e_2\geq5/2-\mu$. In the first range we get $2c^2\leq4I\leq e_2$, so Theorem~\ref{bounds} applies.
+
+For the other end minimize the potential and interaction energies over probability densities. Completing the square gives the minimizer $(T^2-z^2)_+/(2g)$ and the minimum $3T^2/10$. Hence $e\geq K+3T^2/10$. Test the full energy on the normalized Gaussian proportional to $\exp(-z^2/(2b_0^2T^2))$, with $b_0=0.643$. Since $T^2\geq150^{2/3}>28.23$, we obtain
+\[
+ \frac K{T^2}\leq\frac{b_0^2}{4}+\frac{1}{3\sqrt{2\pi}\,b_0}
+       +\frac{1}{4b_0^2 T^4}-\frac3{10}<0.011 .
+\]
+Now $\mu=(5e-4K)/3\geq T^2/2+K/3$, so $\mu>13.68$, $\alpha<1/9$ and $K/\mu<0.0227$. From the formulas for $\sigma^2$ and $\sigma\dot\sigma$, using $A_r\geq0$, we get
+\[
+ \frac{\dot\sigma^2}{\mu}\geq
+ \frac{(2/15-22\cdot0.0227/45)^2}{2/5+6\cdot0.0227/5}>0.0349 .
+\]
+But $\|s\|^2=1/4+v_H^2$ and $\langle s,Bs\rangle=c^2/2$. Lemma~\ref{barrier} and the upper bound of Theorem~\ref{bounds} give
+\[
+ \Gamma\leq c^2\left(\frac{1}{0.7(2\mu)^{1/3}}-0.0349\mu\right)<0 .
+\]
+The last strict inequality already holds at $\mu=13.68$ by cubing. The numerical inequalities here can all be checked with rational arithmetic, taking $\sqrt{2\pi}>2.5066$, as in \texttt{barrier.py}.
+
+Finally $\Gamma$ is real analytic for $g>0$ by Theorem~\ref{formula} and analyticity of the reduced inverse, obtained by adding the projection on $\phi$ to $H_0$ before inversion. Its zeros are isolated and lie in a compact subinterval of $(0,\infty)$. The opposite signs at the ends give the last assertion.
+\end{proof}
+
+\section{The logarithmic correction}
+
+We now compute the effect of the edge on both speeds. The kinetic energy supplies the logarithm in the formulas of the preceding section. We shall see that $A_r$ and $J_r$ are smaller by a logarithmic factor. All estimates in this section are for $g\to\infty$, hence $R\to\infty$ by the energy bound above.
+
+Put $x=z/R$, $\varepsilon=R^{-2}$, $\delta=\varepsilon^{2/3}$ and $P=1-x^2$. The scaled profile $\eta(x)=\sqrt{g/\mu}\,\phi(Rx)$ satisfies
+\[
+ -\varepsilon^2\eta''+(\eta^2-P)\eta=0,\qquad
+ m=\int_{\mathbb R}\eta^2=\frac{g}{\mu R},\qquad
+ \phi(Rx)=\frac{\eta(x)}{\sqrt{Rm}} .
+\]
+Here $\delta$ is the edge scale in $x$, equal to $\alpha$ of Lemma~\ref{barrier}. In particular $p=P/(2\delta)$ and $M/\mu=2\delta$. We write $P_\pm=\max(\pm P,0)$ and use $C$ for constants independent of $g$.
+
+\begin{samepage}
+\begin{lem}
+Let $0\leq\chi\leq1$ be smooth, zero on $(-\infty,1]$ and one on $[2,\infty)$. Put $h=\chi(P/\delta)\sqrt{P_+}$. Then
+\[
+ \varepsilon^2\|\eta'-h'\|^2+\|\eta^2-P_+\|^2+\int P_-\eta^2
+ \leq C\varepsilon^2,\qquad m=4/3+O(\varepsilon).
+\]
+Moreover
+\[
+ K=\frac{\log\mu}{8\mu}+O(\mu^{-1}),\qquad
+ \int z^2\phi'(z)^2\,dz=\log R+O(1).
+\]
+Thus $R^2\|\phi'\|^2$ and $\|z\phi'\|^2$ have the same leading term.
+\end{lem}
+\end{samepage}
+\begin{proof}
+The function $\eta$ minimizes the following functional without a mass constraint,
+\[
+ \mathcal E(v)=\varepsilon^2\int |v'|^2+
+ \frac12\int(v^2-P_+)^2+\int P_-v^2 .
+\]
+Indeed $\mathcal E(v)-\mathcal E(\eta)$ is the quadratic form of $-\varepsilon^2\partial_x^2+\eta^2-P$ on $v$, plus $\frac12\int(v^2-\eta^2)^2$. The form is $\geq0$ since the operator is $H_0/\mu$ in the scaled variable.
+
+The last 2 terms of $\mathcal E(h)$ are $O(\delta^3)=O(\varepsilon^2)$. For $w=1$ or $x^2$ one has
+\[
+ \int w|h'|^2=\log(1/\delta)+O(1),\qquad
+ \int_{P>\delta}\frac{|(wh')'|^2}{P}\leq C\delta^{-3}.
+\]
+In fact $h'^2=x^2/P$ on $P\geq2\delta$, giving half the logarithm at each end. The second integrand there is $O(P^{-4})$. On $\delta<P<2\delta$ the bounds $|h'|\leq C\delta^{-1/2}$ and $|h''|\leq C\delta^{-3/2}$ suffice.
+
+Write $\nu=\|\eta^2-P_+\|$. Integrate by parts and split $\eta-h=(\eta-\sqrt P)+(\sqrt P-h)$ on $P>\delta$. For the first difference use $|\eta-\sqrt P|\leq|\eta^2-P|/\sqrt P$. The second is $O(\sqrt\delta)$ on the transition interval at each end and vanishes elsewhere in this region. It follows that
+\[
+ \left|\int wh'(\eta'-h')\right|\leq C(1+\delta^{-3/2}\nu).
+\]
+Expand $\int\eta'^2$ around $h'$ in $\mathcal E(\eta)\leq\mathcal E(h)$. Since $\delta^{3/2}=\varepsilon$, the cross term costs at most $C\varepsilon^2+C\varepsilon\nu$. Absorbing $\nu^2/4$ proves the first estimate. Integrating $\eta^2-P_+$ on $[-2,2]$ and using $P_-$ outside gives the formula for $m$.
+
+For the weight $x^2$ we also need the tails. Test the scaled equation against $(|x|-1)_+^2\eta$ and use Cauchy-Schwarz to get
+\[
+ \int (|x|-1)_+^2\eta'^2\leq4\int_{|x|>1}\eta^2 .
+\]
+Thus $\int x^2|\eta'-h'|^2=O(1)$. Returning to the cross term with $\nu=O(\varepsilon)$ gives $\int w\eta'^2=\log(1/\delta)+O(1)$ for both weights. Finally
+\[
+ K=\frac{1}{2R^2m}\int\eta'^2,\qquad
+ \int z^2\phi'^2=\frac1m\int x^2\eta'^2 .
+\]
+Since $\log(1/\delta)=(4/3)\log R$ these are the stated estimates.
+\end{proof}
+
+The expansion of $K$ is the case of dimension one of the energy expansion of Gallo \cite{Gal}. We have included a proof since we also need the weight $x^2$ and the comparison with $h$ in the energy norm. The cutoff also lets us estimate $Br$. This is where we need the equation for the response, since a bound on a profile alone need not give a bound on its derivative in $g$.
+
+\begin{samepage}
+\begin{lem}
+For the remainder after dilation we have
+\[
+ A_r=O(\mu^{-1}),\qquad \|r\|=O(R^{-4/3}),\qquad J_r=O(\mu^{-1}).
+\]
+In particular $A_r+J_r=o(K)$ as $g\to\infty$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+Set $F(x)=\sqrt R\,r(Rx)$ and
+\[
+ Q(F)=\int\big(\varepsilon^2 |F'|^2+(3\eta^2-P)F^2\big),\qquad A_r=\mu Q(F).
+\]
+By Lemma~\ref{barrier} and $B\geq2g\rho$ we have
+\[
+ \int\big(\varepsilon^2|F'|^2+(\delta+|P|+\eta^2)F^2\big)\leq C Q(F).
+\]
+Split $\eta''=(\eta'-h')'+h''$ and apply the preceding estimates. This gives
+\[
+ \left|\int F\eta''\right|
+ \leq \|F'\|\,\|\eta'-h'\|+
+ \left(\int P_+F^2\right)^{1/2}
+ \left(\int_{P>\delta}\frac{(h'')^2}{P}\right)^{1/2}
+ \leq C\varepsilon^{-1}\sqrt{Q(F)} .
+\]
+Now $\langle r,\phi''\rangle=\varepsilon\int F\eta''/\sqrt m$, so the identity for $A_r$ gives $A_r\leq C\sqrt{A_r/\mu}$. This proves the first bound, and $\|r\|^2=\|F\|^2\leq C Q(F)/\delta$ gives the second.
+
+To bound $J_r$ put $L(x)=\int_x^\infty\eta F$. By orthogonality and evenness,
+\[
+ J_r=8R^2\int_0^\infty\frac{L^2}{\eta^2}\,dx .
+\]
+For $0\leq x\leq1$ the barrier gives $\eta^2\geq C^{-1}(1-x+\delta)$, since $S(p)^2$ is bounded below by a positive multiple of $1+p$ for $p\geq0$. Also $\int_1^\infty\eta^2\leq C\delta^2$. Indeed the integral up to $1+\delta$ is at most $\sqrt\delta\,\nu$, and beyond this point we use $P_-\geq2\delta$. Thus
+\[
+ |L(x)|\leq\sqrt{1-x}\,\|\eta F\|+C\delta\|F\|
+ \leq C\sqrt{1-x+\delta}\sqrt{Q(F)} .
+\]
+
+For $x\geq1+\delta$ the equation gives $\eta''\geq\eta/\delta^2$. Comparison with the decaying exponential gives $\eta(y)/\eta(x)\leq\exp(-(y-x)/\delta)$ for $y\geq x$. The profile is nonincreasing on $[0,\infty)$ by symmetric decreasing rearrangement and uniqueness. Thus for $y\geq x\geq1$ the same estimate holds with a factor $\exp(1)$. The convolution inequality now gives
+\[
+ \|L/\eta\|_{L^2(1,\infty)}\leq \exp(1)\delta\|F\| .
+\]
+Combining both intervals gives $J_r\leq C R^2Q(F)=2C A_r$, as required.
+\end{proof}
+
+We can now give the first correction to the hydrodynamic calculation of Section 3 for the full profile.
+
+\begin{samepage}
+\begin{thm}\label{tf}
+For the harmonic Gross-Pitaevskii layer, as $g\to\infty$,
+\[
+ \begin{aligned}
+ c^2&=\frac{2\mu}{3}-\frac{\log\mu}{18\mu}+O(\mu^{-1}),\\
+ v_H^2&=\frac{\log\mu}{18}+O(1),\qquad
+ v_W^2=\frac{2\mu}{45}-\frac{31\log\mu}{540\mu}+O(\mu^{-1}),\\
+ \Gamma&=-\frac{4\mu^2}{135}+\frac{13}{135}\log\mu+O(1).
+ \end{aligned}
+\]
+Both the change in shape and the transverse motion contribute to the logarithm in $\Gamma$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+The formulas for $c^2$ and $v_W^2$ follow by inserting the estimates on $K,A_r,J_r$ into the identities of the previous section. Also $\|d\|^2=\int z^2\phi'^2-1/4$, so
+\[
+ v_H^2=\|d/3+r\|^2=\frac19\log R+O(1).
+\]
+Multiplying the 2 speed expansions gives
+\[
+ c^2v_W^2=\frac{4\mu^2}{135}-\frac{44}{135}\mu K+O(1).
+\]
+By Theorem~\ref{metric} the coefficient of $\log\mu$ in $\Gamma$ is therefore $1/18+44/(135\cdot8)=13/135$.
+\end{proof}
+
+This explains the slopes $0.055$ and $0.096$ in Section 3. Numerically the bounded term in $\Gamma$ is $0.2768$ at $g=30$ and $0.2765$ at $g=800$ (\texttt{hermite.py}). To settle the direction of change at large coupling we need a separate argument, since the bounded remainder in Theorem~\ref{tf} gives no estimate on its derivative.
+
+\begin{samepage}
+\begin{prop}\label{decrease}
+For the harmonic layer we have
+\[
+ \dot\Gamma=-\frac{16\mu^2}{405}+o(\mu^2)
+\]
+as $g\to\infty$. Thus $\Gamma$ is strictly decreasing for all sufficiently large $g$.
+\end{prop}
+\end{samepage}
+\begin{proof}
+Use the form norm $\|f\|_B^2=\langle f,Bf\rangle$ and its dual norm $\|\cdot\|_{B^{-1}}$. We have $\|u\|=O(\sqrt{\log R})$ and $\|s\|_B+\|u\|_B=O(R)$ by $Bs=c^2\phi$ and $\langle\phi,B\phi\rangle=4I$. By Lemma~\ref{barrier}, $\|s'\|+\|u'\|=O(R)$. Since $g=\mu Rm=O(R^3)$, Sobolev interpolation gives $\sqrt g\,\|s\|_\infty=O(R^2(\log R)^{1/4})$.
+
+Put $a=c^2-2\mu/3$ and differentiate the equation for $r$ at fixed $z$. We obtain
+\[
+ B\dot r=\dot a\phi+G,\qquad G=au-\frac23u''-\dot B r,\qquad
+ \dot B=6g\phi s-c^2 .
+\]
+We claim $\|G\|_{B^{-1}}=O(R)$. Indeed $a=O(R^{-2}\log R)$, and integration by parts bounds the dual norm of $u''$ by $C\|u'\|$. By $B\geq2g\rho$ and $B\geq 7M/20$,
+\[
+ \|\dot B r\|_{B^{-1}}\leq C\big(\sqrt g\,\|s\|_\infty+c^2/\sqrt M\big)\|r\|=O(R),
+\]
+using $\|r\|=O(R^{-4/3})$. To eliminate $\dot a$ take $v=\dot r+2\langle u,r\rangle s$. Differentiating $\langle\phi,r\rangle=0$ gives $v\perp\phi$, so $\|v\|_B^2=\langle v,G\rangle$. It follows that $\|\dot r\|_B=O(R)$ and $\|\dot r\|=O(R^{2/3})$.
+
+Since $\|r\|_B=O(R^{-1})$, the product rule gives $\dot A_r=O(1)$. Also $\dot K=-\langle u,\phi''\rangle=-2K/3+3A_r/2$, hence $\dot a=O(1)$. The dilation generator $-1/2-z\partial_z$ is skew symmetric, so
+\[
+ \frac{d}{d\log g}v_H^2=2\langle u,\dot r\rangle=o(R^4).
+\]
+
+It remains to estimate $\dot J_r$. Put $U=s/\phi$, which is positive since $Bs=c^2\phi$ and $B$ has positive inverse kernel. By the ground state transform,
+\[
+ (\rho U')'=2\rho(2g\rho U-c^2),\qquad
+ U'(0)=0,\qquad \lim_{z\to\infty}\rho U'=0 .
+\]
+Indeed $\rho U'=\phi s'-\phi's$. Since $\rho U=\phi s$ tends to zero, integration from infinity gives $U'>0$ far out. On any component of $\{z>0:U'(z)<0\}$ the value of $U$ at the left endpoint would be at most $c^2/(2g\rho)$ there, and at the right endpoint at least $c^2/(2g\rho)$ there, by the signs of $(\rho U')'$ at the endpoints. This contradicts the decrease of $U$ on that interval, since $\rho$ is nonincreasing. Thus $U'\geq0$ on the positive half-line, and the equation gives $U''\geq-2c^2$ there.
+
+Write $l=R^{-1/3}=R\delta$. For $0\leq z\leq R-3l$ we have $p(z+l)\geq1$ for large $R$, so $\sqrt g\,\phi(z+l)\geq C^{-1}/l$ by Lemma~\ref{barrier}. Integrating the bound for $U''$ gives
+\[
+ U'(z)\leq U(z+l)/l+c^2l=O(R^2(\log R)^{1/4}).
+\]
+For $z\geq R-3l$ the exponential comparison above, starting at $R+l$, and monotonicity on the intervening strip give $\int_z^\infty\rho\leq Cl\rho(z)$. Integrating the equation for $U$ from infinity now gives $U'(z)\leq \frac{2c^2}{\rho(z)}\int_z^\infty\rho=O(R^2l)$.
+
+Finally write $y=H_0^{-1}r=\phi f$. Then $\int\rho f=0$ and $\int\rho f'^2=J_r$. We have $\|y\|\leq CR\sqrt{J_r}=O(1)$. Indeed $\int_z^\infty\rho\leq CR\rho(z)$ for $z\geq0$, by monotonicity up to $R+l$ and the tail bound thereafter. Integrate $(f-f(0))^2\rho$ by parts against this tail on the positive half-line and use Cauchy-Schwarz, then reflect and use the zero mean. One can first integrate on a finite interval, where the omitted boundary term is $\leq0$.
+
+Differentiate $H_0y=r$ and $J_r=2\langle r,y\rangle$. Since $\dot H_0=2g\phi s-c^2$ we obtain
+\[
+ \dot J_r=4\langle\dot r,y\rangle-2\langle y,\dot H_0y\rangle
+       =4\langle\dot r,y\rangle+2\int\rho U'ff' .
+\]
+For the last equality use $(\rho U')'=2\rho\dot H_0$ with cutoffs, justified by boundedness of $U'$ and integrability of $\rho f^2$. The first term is $O(R^{2/3})$, and the integral is at most $\|U'\|_\infty\|y\|\sqrt{J_r}=O(R(\log R)^{1/4})$ in absolute value. Thus $\dot J_r=o(R^2)$.
+
+The exact identities now give
+\[
+ \frac{d}{d\log g}v_W^2=\frac{2c^2}{45}+o(\mu),\qquad
+ \frac{d}{d\log g}c^2=\frac{2c^2}{3}+O(1).
+\]
+Differentiating $\Gamma=1/4+v_H^2-c^2v_W^2$ and using Theorem~\ref{tf} proves the assertion.
+\end{proof}
+
+The explicit value $100$ in Theorem~\ref{signs} concerns the sign of $\Gamma$. The argument for its derivative gives no explicit threshold.
+
+\section{Gaussian layers and their zero}\label{gausssec}
+
+Let us see what we can learn by keeping just one transverse motion, the breathing of a Gaussian. We take
+\[
+ \psi=\sqrt n\,\chi_w(z)\exp(i\theta+ipz^2/2),\qquad
+ \chi_w(z)=\frac{e^{-z^2/(2w^2)}}{\pi^{1/4}\sqrt w},
+\]
+where $n,w,\theta,p$ depend on position in the plane and on time. The quadratic phase gives the transverse velocity $pz$. Denote by $U(n,w)$ the sum of the transverse and interaction energies per unit area at rest. Averaging over $z$ gives the Lagrangian density
+\[
+ \begin{aligned}
+ \mathcal L={}&-n\partial_\tau\theta-\frac{nw^2}{4}\partial_\tau p
+ -\frac n2|\nabla\theta|^2-\frac{nw^2}{4}\nabla\theta\cdot\nabla p
+ -\frac{3nw^4}{32}|\nabla p|^2\\
+ &-\frac{|\nabla n|^2}{8n}-\frac{n|\nabla w|^2}{4w^2}
+ -\frac{nw^2p^2}{4}-U(n,w).
+ \end{aligned}
+\]
+Here $\tau$ is time in oscillator units and the gradients are in the plane. For now we allow a general smooth $U$. At a uniform equilibrium with $U_w=0$ and $U_{ww}>0$ put
+\[
+ c^2=n\left(U_{nn}-\frac{U_{nw}^2}{U_{ww}}\right),\qquad
+ k=\frac{d\log w}{d\log n}=-\frac{nU_{nw}}{wU_{ww}},\qquad
+ \Omega_b^2=\frac{2U_{ww}}n .
+\]
+We assume $c^2>0$. To follow the acoustic branch for all wave numbers put
+\[
+ t=\frac{w^2q^2}{4},\quad C=c^2w^2,\quad D=\frac{w^4\Omega_b^2}{4},\quad
+ B=2Dk^2=w^2(nU_{nn}-c^2),\quad J=D+B+1-C .
+\]
+In this calculation $t$ denotes the scaled square of the wave number. The 2 applications below have $B>0$.
+
+\begin{samepage}
+\begin{prop}\label{gauss}
+For $B>0$ the lower frequency of small waves on the Gaussian layer at rest is given by
+\[
+ V(t)=\frac{w^2\Omega^2}{q^2}=C+t+y,\qquad
+ Dy=t f(y),\qquad f(y)=y^2-Jy+B(1-C),
+\]
+where $y$ is the smaller root for $t>0$. Its expansion at zero gives
+\[
+ \Gamma=\frac14+\frac{k^2}2(1-C),\qquad
+ \Gamma_6=\frac{k^2w^2}{8D}(C-1)J .
+\]
+When $cw=1$ the acoustic branch satisfies $\Omega^2=c^2q^2+q^4/4$ for every $q$.
+\end{prop}
+\end{samepage}
+\begin{proof}
+Linearize about $\theta=-U_n\tau$ and $p=0$. For a plane wave of frequency $\Omega$ the phase equations give $-i\Omega\,\delta w=w(1+w^2q^2/4)\delta p$ after eliminating the in-plane velocity. Eliminating both phases gives
+\[
+ \begin{aligned}
+ (\Omega^2-nU_{nn}q^2-q^4/4)\delta n &=nq^2U_{nw}\delta w,\\
+ \left(U_{ww}+\frac{nq^2}{2w^2}-\frac{n\Omega^2}{2+w^2q^2/2}\right)\delta w
+ &=-U_{nw}\delta n .
+ \end{aligned}
+\]
+The 2 branches start at $0$ and $\Omega_b$. Setting the determinant equal to zero gives
+\[
+ (V-C-B-t)\big((1+t)(D+t)-tV\big)+BD(1+t)=0.
+\]
+Substitution of $V=C+t+y$ gives the stated quadratic. Its discriminant $(D+Jt)^2-4B(1-C)t^2$ is positive. For $C<1$ this follows from $J>B+1-C$, and for $C=1$ we have $J=D+B>0$. The smaller root tends to zero, so it follows the acoustic branch. Near zero we get
+\[
+ y=\frac{B(1-C)}D t-\frac{JB(1-C)}{D^2}t^2+O(t^3).
+\]
+Comparison with $V=C+4\Gamma t+16\Gamma_6t^2/w^2+\ldots$ proves the formulas. For $C=1$ the smaller root is identically zero.
+\end{proof}
+
+The expression for $\Gamma$ agrees with the metric formula of Theorem~\ref{metric} evaluated on the Gaussian family. Indeed the squared speeds are $k^2/2$ and $k^2w^2/2$. This is an identity within the Gaussian approximation. In the next coefficient the gradient of $p$ matters. In the original variables we have
+\[
+ \Gamma_6=\frac{k^2w^2}{2}\left(\frac{c^2w^2}{4}-\Gamma-
+ \frac{(1-c^2w^2)^2}{w^4\Omega_b^2}\right).
+\]
+The program \texttt{gaussian.py} checks the expansion directly from the action, writing $b$ for the phase coefficient $p$.
+
+For packet arrival times we need the derivative of the frequency. We first give a sufficient condition for its strict increase.
+
+\begin{samepage}
+\begin{prop}\label{gaussconvex}
+Suppose $B>0$, $C<1$ and $2k^2(1-C)\leq1$. Then $\Omega''(q)>0$ for every $q>0$. In particular the shorter of $2$ narrow packets has the larger group velocity.
+\end{prop}
+\end{samepage}
+\begin{proof}
+The polynomial $f$ has 2 distinct positive roots $r_1<r_2$. The acoustic solution has $0<y<r_1$ since $tf(y)-Dy$ changes sign between $0$ and $r_1$. Here $f'<0$ and $F=D-tf'>D$. With primes on $y$ denoting derivatives in $t$, we get
+\[
+ y'=\frac{f}{F},\qquad Fy''=2y'(f'+ty'),\qquad
+ 0<ty'<\min\left(y,\frac{f}{-f'}\right).
+\]
+Since $(f')^2-4f=(r_2-r_1)^2>0$, we have $-2y'<ty''<0$. Thus $y'\leq y'(0)=2k^2(1-C)\leq1$. It follows that $V'+tV''>1-y'\geq0$ and $tV'<V$. Differentiating $\Omega=q\sqrt V/w$ twice gives
+\[
+ \Omega''(q)=\frac{t}{wqV^{3/2}}\left(3VV'+2tVV''-t(V')^2\right).
+\]
+The expression in parentheses exceeds $2V(V'+tV'')$, proving strict convexity.
+\end{proof}
+
+We now specialize to the Gross-Pitaevskii energy in a harmonic trap,
+\[
+ U(n,w)=\frac n4(w^{-2}+w^2)+\frac{\gamma n^2}{2\sqrt{2\pi}\,w},
+ \qquad g=\gamma n.
+\]
+In this case a quartic gives the change of sign.
+
+\begin{samepage}
+\begin{thm}\label{quartic}
+For the harmonic Gaussian layer put $W=w^4$. The relation $g=\sqrt{2\pi}\,(W-1)W^{-1/4}$ is an increasing bijection from $W>1$ to $g>0$. We have
+\[
+ k=\frac{W-1}{3W+1},\qquad C=\frac{(W-1)(5W+3)}{2(3W+1)},\qquad
+ 4\Gamma=1-\frac{(W-1)^2(5W^2-8W-5)}{(3W+1)^3}.
+\]
+Thus $\Gamma>1/4$ for $1<W<(4+\sqrt{41})/5$. There is exactly one zero $W_*$ of $\Gamma$, with $9.2555<W_*<9.2556$. It is simple, with $\Gamma_6(W_*)>0$ and $\Gamma<0$ beyond it.
+\end{thm}
+\end{samepage}
+\begin{proof}
+The equation $U_w=0$ reads $w^4-1=gw/\sqrt{2\pi}$. This gives the bijection and $k$ by differentiation. With $\kappa=g/(\sqrt{2\pi}\,w)$ we have
+\[
+ nU_{nn}=\kappa,\qquad U_{nw}=-\frac{\kappa}{2w},\qquad
+ U_{ww}=\frac{n(3W+1)}{2W},\qquad \kappa w^2=W-1.
+\]
+We obtain the expression for $C$, and Proposition~\ref{gauss} gives $\Gamma$. Its zeros are the roots $W>1$ of
+\[
+ (W-1)^2(5W^2-8W-5)-(3W+1)^3=5W^4-45W^3-11W^2-7W-6 .
+\]
+There is one change of sign in the coefficients. The polynomial is negative at $9.2555$ and positive at $9.2556$, so the positive root is unique and simple. Finally
+\[
+ D=\frac{3W+1}{4},\qquad J=\frac{W^2+18W+13}{4(3W+1)}>0.
+\]
+At the zero of $\Gamma$ we have $C>1$, so $\Gamma_6>0$ by Proposition~\ref{gauss}.
+\end{proof}
+
+Numerically $W_*=9.25555$, $w_*=1.7442$, $g=11.864$ and $\Gamma_6=0.0610$. The maximum of $\Gamma$ is $0.25231$ at $g=1.376$, and $\Gamma=1/4$ again at $g=2.255$.
+
+The sign of $\Gamma$ tells us whether the phase velocity starts by going up or down. Does this suffice to locate the transition for the Landau velocity $v_L=\inf_{q>0}\Omega(q)/q$? In the harmonic Gaussian model we can answer this question globally.
+
+\begin{samepage}
+\begin{thm}\label{gausslandau}
+For the harmonic Gaussian layer $v_L=c$ exactly when $\Gamma\geq0$. In this case $\Omega''(q)>0$ for every $q>0$. For $\Gamma<0$ the phase velocity has a unique positive minimizer $q_m$, and $q_m\to0$ as $W$ decreases to $W_*$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+For $C<1$ use Proposition~\ref{gaussconvex} and $k<1/3$. For $C=1$ use the exact Bogoliubov law of Proposition~\ref{gauss}. In both cases $\Omega(q)/q$ increases from $c$.
+
+For $C>1$ put $z=-y$. The smaller root of the quadratic gives $z>0$ with
+\[
+ t=\frac{Dz}{B(C-1)-Jz-z^2}.
+\]
+The denominator is positive up to its positive root, which lies below $C-1$ since $J=D+B+1-C$. As $J>0$, the reciprocal of the denominator is strictly increasing and strictly convex on this interval. The same holds for $t$ as a function of $z$. Its inverse $z(t)$ is bounded, strictly increasing and strictly concave, with $z''<0$. Hence $V'=1-z'$ increases strictly from $4\Gamma$ to $1$.
+
+For $\Gamma\geq0$ we have $V'>0$ for $t>0$ and $tV'<t<V$. Since $V''>0$, the formula in the proof of Proposition~\ref{gaussconvex} gives $\Omega''>0$. For $\Gamma<0$ the unique zero of $V'$ gives the global minimum. At $W_*$ the derivative $V'$ is positive at each fixed $t>0$, so continuity forces the minimizing $t$ to tend to zero.
+\end{proof}
+
+In particular the minimizing wave number just beyond the transition satisfies $q_m^2\sim-\Gamma/(2\Gamma_6(W_*))$. This follows by differentiating the expansion of $\Omega^2/q^2$ in $q^2$ at the minimum and using $\Gamma_6(W_*)>0$.
+
+\section{Popov gas and cesium packets}\label{popovsec}
+
+We return to the equilibrium model of \cite{LA}. Write $n_{\rm ph}$ for the physical areal density. With $n=l_z^2n_{\rm ph}$ in oscillator units we put
+\[
+ x=4\pi n,\qquad A=\sqrt{2\pi}\,\frac{l_z}{a_s},\qquad
+ g=\sqrt{2\pi}\,\frac xA .
+\]
+The energy in the notation of \cite{LA} is
+\[
+ E(x,w)=xG(w)+xu-\frac{u^2}2\left(L+\frac12\right),\qquad
+ G(w)=\frac14\left(w^{-2}+\frac{1-e^{-\delta w^2}}{\delta}\right),
+\]
+where $x=uL$ and $L=Aw+\log(b/(w^2u))$. We use the root $L>1$. The function $G$ is the transverse energy in a standing wave. Its limit at $\delta=0$ is the harmonic energy.
+
+To discuss dispersion we need a dynamical assumption in addition to the equation of state.
+
+\begin{samepage}
+\begin{defn}
+The Popov layer has the Gaussian Lagrangian of Section~\ref{gausssec} with $U(n,w)=E(4\pi n,w)/(4\pi)$. We call a stationary state $E_w=0$ stable if $E_{ww}>0$ and $c^2=x(E_{xx}-E_{xw}^2/E_{ww})>0$.
+\end{defn}
+\end{samepage}
+
+Thus the Popov energy enters as a local energy density and the kinetic terms are those of the Gaussian Gross-Pitaevskii model. This prescription gives the sound speed of \cite{LA}. The following result orders packets even at finite wave number within this model.
+
+\begin{samepage}
+\begin{thm}\label{cesium}
+Suppose $26\leq A\leq31$, $0.046\leq\delta\leq0.048$ and $0.10\leq b\leq0.12$. For $0<x\leq4\pi(0.207)^2\,12.5$ there is exactly one stable width on the root $L>1$. It satisfies
+\[
+ 1<w<6/5,\qquad c^2w^2<1/2,\qquad
+ \frac14<\Gamma<\frac14+\frac{k^2}2,\qquad k=\frac{d\log w}{d\log x}.
+\]
+The acoustic frequency has $\Omega''(q)>0$ for every $q>0$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+We have $E_x=G+u$, $E_{xx}=1/(L-1)$ and $E_w=xG'-(A-2/w)u^2/2$. The stationary equation is
+\[
+ 2G'=we^{-\delta w^2}-w^{-3}=(A-2/w)x/L^2 .
+\]
+If $w<2/A$ it would give $x/L^2\geq(1-w^4)/(2w^2)>80$, whereas $x<6.74$. Equality $w=2/A$ is impossible. Thus $2G'>0$ and $w>1$. For every $w\geq1$ the equation $L-\log L=Aw+\log(b/(w^2x))$ has a unique root $L>1$, with
+\[
+ L>Aw-4.22-2\log w>2Aw/3.
+\]
+
+First we locate all stable states. On the stationary curve put $\Theta=2G'/(A-2/w)$, so that
+\[
+ x=\Theta L^2,\qquad L+\log L=Aw+\log\frac{b}{w^2\Theta},\qquad
+ E_{xw}=-\frac{(A-2/w)\Theta(L+1)}{2(L-1)}<0 .
+\]
+Consequently $dx/dw=-E_{ww}/E_{xw}>0$ at any stable state. Put $v=e^{\delta w^2}/w^4<1$. Logarithmic differentiation gives
+\[
+ \frac1k=\frac{L-1}{L+1}\left(\frac{1-2\delta w^2+3v}{1-v}
+ -\frac2{Aw-2}\right)+\frac{2(Aw-2)}{L+1}.
+\]
+If $\delta w^2\geq2$, the parentheses are at most $-3$, giving $1/k<0$. Hence $\delta w^2<2$. The stationary equation and the bound on $L$ give
+\[
+ w^3e^{-\delta w^2}-\frac1w<\frac{9x}{4A}<0.59 .
+\]
+The left side increases for $\delta w^2\leq3/2$ and exceeds $0.77$ at $w=6/5$. For $3/2\leq\delta w^2<2$ it exceeds $22$. This proves $w<6/5$.
+
+Conversely, at fixed $x$ the derivative $E_w$ is negative at $1$ and positive at $6/5$ by the same estimates. Throughout this interval $G''>1$ and $L>17$, so
+\[
+ \frac{E_{ww}}x=G''-\frac{x}{w^2L^2}+\frac{(A-2/w)^2x}{L^2(L-1)}>0 .
+\]
+There is exactly one stationary width here. At this width
+\[
+ \frac{E_{ww}-(L-1)E_{xw}^2}{x}
+ =G''-\frac{\Theta}{w^2}+\frac{(A-2/w)^2\Theta(3L+1)}{4L^2}>0,
+\]
+which proves stability since $\Theta=x/L^2$.
+
+Finally $c^2\leq x/(L-1)$, whence
+\[
+ C<\frac{3xw^2}{2Aw-3}\leq
+ \frac{3\cdot6.74\cdot1.44}{2\cdot26\cdot1.2-3}<\frac12
+\]
+by monotonicity in $w$. We also have $\delta w^2<0.07$ and $0.48<v<1$. Inserting these bounds and $L>17$ in the expression for $1/k$ gives $1/k>3.7$. Thus $2k^2(1-C)<1$. Propositions~\ref{gauss} and \ref{gaussconvex} give the bounds on $\Gamma$ and strict convexity.
+\end{proof}
+
+We now take the background density $12.5\,\mu{\rm m}^{-2}$ of the loss model in \cite{horizon} and consider a uniform layer at rest. We use $l_z=207$ nm, $\omega_z/(2\pi)=1800$ Hz, $\delta=(\pi l_z/(3\,\mu{\rm m}))^2$ and $b=0.905/(\pi e)$~as~in~\cite{LA}.
+
+The program \texttt{popov.py} gives the following values. The last column is the first physical density for which $cw=1$.
+
+\begin{samepage}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rrrrrrr}
+\toprule
+$a_s/a_0$ & $A$ & $g$ & $c^2w^2$ & $k$ & $4\Gamma-1$ & $n_{\rm ph}$ at $cw=1$ $(\mu{\rm m}^{-2})$\\
+\midrule
+328 & 29.894 & 0.564 & 0.248 & 0.0556 & 0.0047 & 45.2\\
+348 & 28.176 & 0.599 & 0.266 & 0.0591 & 0.0051 & 42.4\\
+368 & 26.645 & 0.633 & 0.283 & 0.0626 & 0.0056 & 39.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+For wavelengths $6$ and $3\,\mu{\rm m}$ the wave numbers are $q=0.217$ and $0.434$. The group velocity in oscillator units is
+\[
+ \Omega'(q)=\frac{V+tV'}{w\sqrt V},\qquad
+ V'=1+\frac{f(y)}{D-tf'(y)} .
+\]
+The unit of speed is $l_z\omega_z=2.341$ mm/s. Here are the flight times over $15\,\mu{\rm m}$ and the lead $t_6-t_3$, all in ms. We use the exact acoustic root of Proposition~\ref{gauss}. For comparison the last 2 columns give the lead from $\Omega^2=c^2q^2+\Gamma q^4$ and from the planar law with $\Gamma=1/4$, at the same $c$.
+
+\begin{samepage}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rrrrrr}
+\toprule
+$a_s/a_0$ & $t_6$ & $t_3$ & Gaussian lead & Quartic lead & Planar lead\\
+\midrule
+328 & 12.72956 & 10.57223 & 2.15733 & 2.15859 & 2.15238\\
+348 & 12.40594 & 10.38906 & 2.01689 & 2.01820 & 2.01162\\
+368 & 12.10482 & 10.21406 & 1.89077 & 1.89212 & 1.88521\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+The extra digits allow a comparison of the formulas. At $348a_0$ the shorter packet leads by about $2$ ms. The transverse correction at fixed $c$ accounts for only $0.0053$ ms of this lead. As a sensitivity check, varying $c$ by $\pm2\%$ at fixed $\Gamma$ in the quartic law gives leads from $1.807$ to $2.258$ ms over the 3 rows.
+
+Can we isolate the small correction to $1/4$? Take 3 wavelengths $6,3\sqrt2,3\,\mu{\rm m}$ and write $s$ for the square of the smallest wave number. With $Y(s)=\Omega(\sqrt s)^2/s$ we have
+\[
+ \frac{-4Y(s)+5Y(2s)-Y(4s)}{2s}=\Gamma+O(s^2).
+\]
+Indeed $Y(s)=c^2+\Gamma s+\Gamma_6s^2+\ldots$, so both $c^2$ and $\Gamma_6$ drop out. At $348a_0$ the exact root gives $0.251276$ from the 3 waves and $0.251153$ from the slope $(Y(4s)-Y(s))/(3s)$, against $\Gamma=0.251283$. The gain in accuracy costs sensitivity to noise. Errors bounded by $\eta$ in each $Y$ can change the estimate from 3 waves by $5\eta/s$.
+
+Let us now increase the density. At $348a_0$ we find numerically that $\Gamma=1/4$ at $42.4\,\mu{\rm m}^{-2}$. Its first zero occurs at $w=1.76702$, $x=103.324$, or $191.9\,\mu{\rm m}^{-2}$, about $15$ times the reference density. We find a second zero at $w=5.21253$ where $\Gamma$ becomes positive again, just $0.003083$ in $w$ before $c$ vanishes. These are extrapolations of the standing-wave model. At the first zero the chemical potential $\mu=G+u$ is $3.07266$ in oscillator units, already outside the planar regime. The central gas parameter $(a_s/l_z)^3x/(4\pi^{3/2}w)$ is about $0.00185$ there.
+
+To separate the effects of the trap and the logarithm, consider the stationary curve parametrized by $w$ with $G'(w)>0$. As $A\to\infty$ the equation for $L+\log L$ gives $L/(Aw)\to1$. Thus $x/A=\Theta L^2/A\to2w^2G'(w)$ and $u=\Theta L\to2wG'(w)$. These limits also hold after differentiation in $w$, as follows directly from the same equation. The transverse energy $G$ still depends on $\delta$. For $\delta=0$ we recover the harmonic Gaussian model of Theorem~\ref{quartic}. The first occurrences of $cw=1$ and $\Gamma=0$ then have $x/A=0.900$ and $4.733$. Keeping the standing wave in the limit gives $0.887$ and $4.151$. At $A=28.176$ these values become $0.810$ and $3.667$.
+
+\pagebreak[3]
+Finally, the local energy prescription leaves out momentum dependence of the coupling and phonon damping. In 2 dimensions the zero-temperature Beliaev decay rate on a convex branch is of order $q^3$ at small $q$ \cite{Bel,CB}. This concerns the imaginary part of the frequency. It gives no estimate of the real shift in $\Gamma$. The curvature parameter of \cite{CSS} is $4\Gamma$ in our units.
+
+For $348a_0$ at the reference density, the wave of $3\,\mu{\rm m}$ lies $36.6$ Hz above the linear law and has $\hbar\omega/k_B=19.7$ nK. The total $\mu=0.72693$ including confinement corresponds to $62.8$ nK, while $u$ alone corresponds to $19.8$ nK. Compare these scales with the bound $T<10$ nK in \cite{horizon}.
+
+\section{The zero for full profiles}
+
+We come back to the harmonic layer with its full profile. The program \texttt{slab.py} solves the transverse equation on a grid and evaluates Theorem~\ref{formula}. On the test grid at $q=0.05$ the error in $\Omega^2$ through order $q^6$ reaches $3.3\cdot10^{-12}$, and \texttt{bounds.py} checks Theorem~\ref{metric} to 6 digits.
+
+\begin{samepage}
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$g$ & $c^2$ & $e_2$ & $v_H^2$ & $c^2v_W^2$ & lower & $\Gamma$ & upper\\
+\midrule
+0.6 & 0.2183 & 1.8625 & 0.0015 & 0.0004 & 0.2512 & 0.2512 & 0.2512\\
+2 & 0.6149 & 1.6146 & 0.0109 & 0.0083 & 0.2526 & 0.2526 & 0.2528\\
+5 & 1.2263 & 1.2774 & 0.0315 & 0.0597 & 0.2211 & 0.2217 & 0.2229\\
+8 & 1.7075 & 1.0705 & 0.0459 & 0.1404 & 0.1494 & 0.1555 & 0.1577\\
+11 & 2.1268 & 0.9287 & 0.0564 & 0.2388 & 0.0481 & 0.0676 & 0.0705\\
+13 & 2.3841 & 0.8562 & 0.0620 & 0.3116 & $-0.0334$ & 0.0004 & 0.0036\\
+16 & 2.7457 & 0.7694 & 0.0691 & 0.4297 & $-0.1741$ & $-0.1106$ & $-0.1071$\\
+20 & 3.1936 & 0.6813 & 0.0768 & 0.6012 & $-0.3929$ & $-0.2744$ & $-0.2706$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+The columns lower and upper are the 2 bounds of Theorem~\ref{bounds}. The upper one is very close. As the picture of Section 2 shows, the displacement is nearly a dilation where the atoms are.
+
+\begin{samepage}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=1.70cm,>=stealth,font=\small]
+ \foreach \y in {-1,-0.5,0.5,1}{\draw[gray!30] (0,\y) to (20,\y);}
+ \draw[->] (0,-1.25) to (0,1.3) node[above] {$4\Gamma$};
+ \draw[->] (0,0) to (20.7,0) node[right] {$g$};
+ \foreach \x in {5,10,15,20}{\draw (\x,.03) to (\x,-.03) node[below] {$\x$};}
+ \foreach \y/\t in {-1/-1,1/1}{\node[left] at (0,\y) {$\t$};}
+ \draw[brown!70!black,thick,densely dotted] plot coordinates {(3.000,0.9898) (3.500,0.9711) (4.000,0.9470) (4.500,0.9179) (5.000,0.8842) (5.500,0.8461) (6.000,0.8039) (6.500,0.7577) (7.000,0.7079) (7.500,0.6545) (8.000,0.5977) (8.500,0.5377) (9.000,0.4745) (9.500,0.4083) (10.000,0.3392) (10.500,0.2672) (11.000,0.1923) (11.500,0.1148) (12.000,0.0346) (12.500,-0.0482) (13.000,-0.1335) (13.500,-0.2213) (14.000,-0.3116) (14.500,-0.4043) (15.000,-0.4993) (15.500,-0.5967) (16.000,-0.6963) (16.500,-0.7982) (17.000,-0.9023) (17.500,-1.0086) (18.000,-1.1171) (18.500,-1.2276) (19.000,-1.3403) (19.500,-1.4550) (20.000,-1.5718)};
+ \draw[blue!75!black,thick,dashed] plot coordinates {(0.000,1.0000) (0.245,1.0010) (0.479,1.0030) (0.704,1.0053) (0.922,1.0073) (1.133,1.0086) (1.337,1.0092) (1.537,1.0090) (1.731,1.0078) (1.922,1.0058) (2.108,1.0029) (2.291,0.9992) (2.470,0.9947) (2.646,0.9895) (2.820,0.9836) (2.990,0.9771) (3.158,0.9699) (3.324,0.9622) (3.488,0.9540) (3.650,0.9452) (3.809,0.9360) (4.582,0.8839) (5.317,0.8239) (6.024,0.7579) (6.705,0.6875) (7.366,0.6137) (8.008,0.5371) (8.634,0.4584) (9.246,0.3779) (9.846,0.2960) (10.433,0.2129) (11.010,0.1287) (11.578,0.0437) (12.136,-0.0420) (12.686,-0.1284) (13.229,-0.2153) (13.764,-0.3027) (14.292,-0.3905) (14.815,-0.4787) (15.331,-0.5672) (15.841,-0.6560) (16.346,-0.7451) (16.846,-0.8344) (17.341,-0.9239) (17.832,-1.0136) (18.318,-1.1035) (18.800,-1.1936)};
+ \draw[magenta!85!black,very thick] plot coordinates {(0.001,1.0000) (0.250,1.0011) (0.500,1.0036) (0.750,1.0065) (1.000,1.0092) (1.250,1.0112) (1.500,1.0122) (1.750,1.0120) (2.000,1.0105) (2.500,1.0030) (3.000,0.9899) (3.500,0.9713) (4.000,0.9477) (4.500,0.9194) (5.000,0.8870) (5.500,0.8506) (6.000,0.8108) (6.500,0.7678) (7.000,0.7219) (7.500,0.6732) (8.000,0.6220) (8.500,0.5685) (9.000,0.5128) (9.500,0.4551) (10.000,0.3954) (10.500,0.3339) (11.000,0.2706) (11.500,0.2057) (12.000,0.1392) (12.500,0.0712) (13.000,0.0017) (13.500,-0.0691) (14.000,-0.1413) (14.500,-0.2148) (15.000,-0.2895) (15.500,-0.3655) (16.000,-0.4426) (16.500,-0.5208) (17.000,-0.6002) (17.500,-0.6806) (18.000,-0.7620) (18.500,-0.8445) (19.000,-0.9280) (19.500,-1.0124) (20.000,-1.0978)};
+ \fill[brown!70!black] (0.6,1.0047) circle (1.8pt);
+ \node[brown!60!black,above right] at (0.5,1.03) {cesium, $12.5\,\mu{\rm m}^{-2}$};
+ \fill[magenta!85!black] (13.012,0) circle (1.8pt);
+ \node[magenta!75!black,above right] at (13.0,0.02) {$g_*=13.01$};
+ \draw[blue!75!black,thin] (11.86,0) to (11.3,-0.38);
+ \node[blue!75!black,left] at (11.4,-0.42) {$11.86$};
+\end{tikzpicture}
+
+\small Full profile (solid), Gaussian layer (dashed) and the lower bound of Theorem~\ref{bounds} (dotted).
+\end{center}
+\end{samepage}
+
+On the grid $\Gamma$ increases up to $0.253078$ at $g=1.5838$, with an inflection near $0.65$, and is then decreasing and concave up to $g=120$. It equals $1/4$ again at $g=2.637$, between $2.635$, where $2c^2=e_2$, and $2.703$, where the upper bound equals $1/4$. Its zero is at $g_*=13.012183$ on 4 grids, with $\Gamma'(g_*)=-0.0351$, $\mu=3.6821$ and $c^2=2.3856$. The lower and upper bounds vanish at $12.211$ and $13.103$.
+
+For large $g$ a cruder bound suffices, in terms of 4 numbers.
+
+\begin{samepage}
+\begin{prop}\label{tail}
+For $V=z^2/2$ and every $g>0$,
+\[
+ \Gamma\leq\frac14+\frac{2E_{int}-c^2}{2e_2}-\frac{c^2(3E_{int}-c^2)^2}{16\sigma^2},\qquad
+ \sigma^2=e-\frac{E_{int}}{2}.
+\]
+Thus this estimate only involves the energy curve and the even gap.
+\end{prop}
+\end{samepage}
+\begin{proof}
+Combine the right bound of Theorem~\ref{bounds} with Proposition~\ref{virial}.
+\end{proof}
+
+For a numerical comparison, insert the Thomas-Fermi estimates $E_{int}\simeq2\mu/5$, $c^2\simeq2\mu/3$, $\sigma^2\simeq2\mu/5$ and $e_2\simeq\nu_2/(4\mu)$, where $\nu_2=14.364$ is the first even eigenvalue above zero of $-((1-u^2)h')'=\nu(1-u^2)h$ on $(-1,1)$. The right side is then $(4/(15\nu_2)-4/135)\mu^2=-0.0111\,\mu^2$. The computed bound crosses zero near $g=24.8$ (\texttt{tail.py}).
+
+An independent calculation in the even Hermite basis (\texttt{hermite.py}) gives the following results. The width rescales the oscillator basis, and $N$ counts even states.
+\begin{samepage}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$& Width & $g_*$ & $\Gamma'(g_*)$ & $\Gamma_6(g_*)$\\
+\midrule
+24&1.00&13.0121828799&$-0.035097837$&0.0229310591\\
+40&0.95&13.0121828811&$-0.035097837$&0.0229310591\\
+64&0.90&13.0121828811&$-0.035097837$&0.0229310591\\
+80&1.00&13.0121828811&$-0.035097837$&0.0229310591\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+We also observe changes of sign of $\Gamma_6$ near $2.63608$ and $18.79908$. The next plot illustrates the effect on the phase velocity. We use numerical values throughout this section. The proof of the transition in Sections 9 and 10 is independent of these calculations.
+
+\begin{samepage}
+\begin{center}
+\begin{tikzpicture}[x=5.2cm,y=22cm,>=stealth,font=\small]
+ \draw[->] (0,.965) to (2.12,.965) node[right] {$q$};
+ \draw[->] (0,.965) to (0,1.108) node[above] {$\Omega/(cq)$};
+ \draw[gray] (0,1) to (2.05,1);
+ \foreach \x in {0.5,1,1.5,2}{\draw (\x,.967) to (\x,.963) node[below] {$\x$};}
+ \foreach \y in {1,1.05,1.1}{\draw (.008,\y) to (-.008,\y) node[left] {$\y$};}
+ \draw[blue!75!black,thick,dashed] plot coordinates {(0,1) (0.1,1.0005) (0.2,1.0018) (0.3,1.0041) (0.4,1.0074) (0.5,1.0116) (0.6,1.0169) (0.7,1.0233) (0.8,1.0307) (0.9,1.0394) (1.0,1.0492) (1.1,1.0603) (1.2,1.0726) (1.3,1.0862) (1.4,1.1010)};
+ \draw[magenta!85!black,very thick] plot coordinates {(0,1) (0.1,1.0000) (0.2,1.0000) (0.3,1.0000) (0.4,1.0001) (0.5,1.0004) (0.6,1.0008) (0.7,1.0015) (0.8,1.0027) (0.9,1.0045) (1.0,1.0071) (1.1,1.0106) (1.2,1.0153) (1.3,1.0212) (1.4,1.0284) (1.5,1.0369) (1.6,1.0468) (1.7,1.0580) (1.8,1.0704) (1.9,1.0841) (2.0,1.0989)};
+ \draw[brown!70!black,thick] plot coordinates {(0,1) (0.1,0.9997) (0.2,0.9987) (0.3,0.9971) (0.4,0.9949) (0.5,0.9922) (0.6,0.9890) (0.7,0.9855) (0.8,0.9819) (0.9,0.9787) (1.0,0.9761) (1.1,0.9745) (1.2,0.9740) (1.3,0.9750) (1.4,0.9776) (1.5,0.9817) (1.6,0.9874) (1.7,0.9946) (1.8,1.0033) (1.9,1.0133) (2.0,1.0246)};
+ \node[blue!75!black] at (.95,1.075) {$g=8$};
+ \node[magenta!75!black] at (1.25,1.038) {$g=g_*$};
+ \node[brown!60!black] at (1.7,.981) {$g=18$};
+\end{tikzpicture}
+
+\small The lowest branch divided by $cq$, below, at and above the zero of $\Gamma$.
+\end{center}
+\end{samepage}
+
+At $g=18$ the numerical minimum is $0.974\,c$, near $q=1.182$. With 2 confined directions the computation (\texttt{cigar.py}) suggests $\Gamma/\mu^2\to-1/48$ and gives a zero at $a_sn_1=4.8467$, where $n_1$ is the line density, against $3.911$ in the Gaussian model of \cite{KS}. Thus the Gaussian model is $9\%$ low in the slab and $19\%$ low in the cylinder.
+
+\section{Locating the maximum and the zero}\label{locate}
+
+The parameter $\mu$ is strictly increasing by Lemma~\ref{static}. It ranges from $1/2$ to infinity by the energy bound of Section 4. We use $g(\mu)$ for its inverse when $\mu$ is the independent variable. Our aim is to bound derivatives on a finite interval in $\mu$. Beyond it the sign estimate in Theorem~\ref{signs} suffices to decide the zero problem.
+
+\begin{samepage}
+\begin{thm}\label{zero}
+For the full harmonic layer, $\Gamma$ has a unique global maximum at $g_m$ and a unique zero at $g_*$. More precisely,
+\[
+ \begin{aligned}
+ 1.58375&<g_m<1.58376,& 0.25307&<\Gamma(g_m)<0.25309,\\
+ 13.012182&<g_*<13.012184,& -0.0352&<\Gamma'(g_*)<-0.0350 .
+ \end{aligned}
+\]
+Here the prime denotes differentiation in $g$. We have $\Gamma'>0$ on $(0,g_m)$ and $\Gamma'<0$ on $(g_m,109]$. Moreover $2c^2<24/5$ and $v_H^2<1/16$ throughout $(0,g_*]$. The proof uses interval arithmetic.
+\end{thm}
+\end{samepage}
+
+The maximum is nondegenerate. Its uniqueness as a global maximum requires no information about critical points at negative values of $\Gamma$. We first give the estimate near $g=0$, then derive the identities that allow us to certify these assertions for the continuous differential equation.
+
+At the oscillator end it is useful to work directly with the derivative in $g$. This gives an explicit interval of increase for $\Gamma$, including arbitrarily small positive densities.
+
+\begin{samepage}
+\begin{lem}\label{smallmu}
+In the harmonic layer, if $1/2<\mu\leq9/16$, then
+\[
+ 2c^2\leq0.16,\qquad v_H^2<1/16,\qquad
+ \frac{d\Gamma}{dg}>0 .
+\]
+Thus $\Gamma$ is strictly increasing with $\mu$ on this interval.
+\end{lem}
+\end{samepage}
+\begin{proof}
+In this proof a prime denotes differentiation in $g$. Put $A=H_0$, $B=H_2$, $\psi=\phi'$, so that $\dot\phi=g\psi$, and let $Q$ project onto the even functions orthogonal to $\phi$. We use $A^{-1}$ on this subspace. By Proposition~\ref{virial}, $\sigma^2\leq e\leq\mu$. Applying Cauchy-Schwarz with $(1-z^2/2)_+$ gives
+\[
+ \int\rho^2\geq\frac{(1-\sigma^2/2)^2}{16\sqrt2/15}>0.34 .
+\]
+Since $\mu\geq1/2+g\int\rho^2$, we have $g<0.2$. Concavity of $e$ and Proposition~\ref{virial} give $0<\mu'=c^2/g\leq\int\rho^2\leq1/\sqrt{2\pi}<0.4$. Thus $a=2g\mu'\leq0.16$. The even gap satisfies $e_2\geq5/2-\mu>1.93$ by the min-max principle.
+
+The inequality $\|f\|_\infty^2\leq\|f\|\,\|\partial_z f\|$ and the virial identity give $\|\rho\|_\infty\leq\|\partial_z\phi\|\leq\sqrt e\leq0.75$. Hence $\|\phi\|_\infty<0.87$ and $\|\phi^3\|^2\leq0.75\cdot0.4<0.55^2$. Pair $B\psi=\mu'\phi-\phi^3$ with $\psi\perp\phi$. Since $B\geq A$, we obtain
+\[
+ \|\psi\|\leq\frac{0.55}{1.93}<0.29,\qquad
+ \|\partial_z \psi\|^2\leq2(0.55\|\psi\|+\mu\|\psi\|^2)<0.42 .
+\]
+In particular $\|\psi\|_\infty<0.44$ and $v_H^2=g^2\|\psi\|^2<1/16$. Also $\psi\neq0$, since otherwise $\phi^2$ would be constant.
+
+Differentiating once more gives $B\psi'=\mu''\phi+(2\mu'-6\rho)\psi-6g\phi\psi^2$. Use $Q\psi'=\psi'+\|\psi\|^2\phi$ and $B\phi=2g\phi^3$. Pairing with $Q\psi'$ and using $|2\mu'-6\rho|\leq4.5$ gives
+\[
+ \frac{\|Q\psi'\|}{\|\psi\|}
+ \leq\frac{4.5+6g\cdot0.87\cdot0.44+2g\cdot0.29\cdot0.55}{1.93}<2.61 .
+\]
+Now $\zeta=\phi+2g\psi$ satisfies $B\zeta=a\phi$ and $\langle\zeta,\phi\rangle=1$. Differentiate these identities and use $\langle\psi,\zeta\rangle=2g\|\psi\|^2\geq0$. Since $B'=3\rho+6g\phi\psi-\mu'$, this yields
+\[
+ a'=\langle\zeta,B'\zeta\rangle-2a\langle\psi,\zeta\rangle
+ \leq (2.25+6g\cdot0.87\cdot0.44)(1+4g^2\cdot0.29^2)<2.76 .
+\]
+Likewise $\|A'\|=\|\rho+2g\phi\psi-\mu'\|_\infty\leq0.75+2g\cdot0.87\cdot0.44<0.91$.
+
+Finally put $y=A^{-1}\psi$. By Theorem~\ref{formula}, $\Gamma=1/4+g^2(\|\psi\|^2-a\langle\psi,y\rangle)$. Differentiating $Ay=\psi$ gives
+\[
+ \frac{\Gamma'}{g}=2\langle\psi,\psi-ay\rangle+
+ g\big(2\langle Q\psi',\psi-ay\rangle-a'\langle\psi,y\rangle+a\langle y,A'y\rangle\big).
+\]
+Since $0\leq aA^{-1}\leq0.16/1.93$ on the range of $Q$, we have $\|\psi-ay\|\leq\|\psi\|$. Consequently
+\[
+ \frac{\Gamma'}{g\|\psi\|^2}\geq
+ 2\left(1-\frac{0.16}{1.93}\right)
+ -0.2\left(2\cdot2.61+\frac{2.76}{1.93}+\frac{0.16\cdot0.91}{1.93^2}\right)>0.49 .
+\]
+As $\mu'>0$, the assertion follows.
+\end{proof}
+
+For the rest of this section a prime on a function of the parameter means $d/d\mu$. Use the unnormalized profile $p=\sqrt g\,\phi$ and write $A=H_0$, $B=H_2$, $w=p'$, $v=w'$ and $l=v'$. These functions are even. We have
+\[
+ A=H-\mu+p^2,\quad B=A+2p^2,\quad Ap=0,\quad
+ Bw=p,\quad Bv=2w-6pw^2,\quad Bl=3v-18pwv-6w^3 .
+\]
+Indeed the last 3 equations follow by differentiation. Use round brackets for the real scalar product, and put
+\[
+ g=(p,p),\qquad h=(p,w),\qquad C=c^2=\frac{g}{2h},\qquad
+ f=Cw-p/2,\qquad Ay=f,\quad (p,y)=0 .
+\]
+Thus $g'=2h>0$ and $f=\sqrt g\,\dot\phi$. To compute the second derivative of $\Gamma$ we need only a one-sided estimate, which saves a further inversion of $A$.
+
+\begin{samepage}
+\begin{lem}\label{muslope}
+Put $J=(f,y)$ and $M=(w,w)$. Then
+\[
+ \begin{aligned}
+ 4v_H^2&=gM/h^2-1,\qquad J=C(w,y),\qquad
+ \Gamma=(C^2M-2CJ)/g,\\
+ J'&=2(f',y)-(y,A'y),\\
+ J''&\geq 2(f'',y)-(y,A''y)+12\big((f',y)-(y,A'y)\big)-18J .
+ \end{aligned}
+\]
+Consequently the $5$ fields $p,w,v,l,y$ suffice to evaluate $\Gamma,\Gamma'$ and an upper bound on $\Gamma''$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+Expand $\|f\|^2=C^2M-g/4$ and use Theorem~\ref{formula}. Differentiating $Ay=f$ gives $Ay'=f'-A'y$, proving the formula for $J'$. A second differentiation gives
+\[
+ J''=2(f'',y)-(y,A''y)+2(y',Ay').
+\]
+Use $(y'-3y,A(y'-3y))\geq0$. The coefficient 3 is chosen for the short interval containing the maximum. All terms are obtained from
+\[
+ \begin{aligned}
+ A'&=2pw-1,& A''&=2(w^2+pv),\\
+ f'&=(C'-1/2)w+Cv,& f''&=C''w+(2C'-1/2)v+Cl,\\
+ C'&=1-Ch'/h,& C''&=((1-2C')h'-Ch'')/h ,
+ \end{aligned}
+\]
+with $h'=M+(p,v)$ and $h''=3(w,v)+(p,l)$. This proves the lemma.
+\end{proof}
+
+For clarity, the quantities evaluated in the verification are
+\[
+ \begin{aligned}
+ g\Gamma'&=(2C'-1)CM+C^2M'-2(C'-1)J-2CJ',\\
+ g\Gamma''&=\big((2C'-1)(C'-1)+2CC''\big)M+2(2C'-1)CM'+C^2M''\\
+ &\hspace{7mm}-2\big(C''-(C'-1)/C\big)J-4(C'-1)J'-2CJ'',
+ \end{aligned}
+\]
+where $M'=2(w,v)$ and $M''=2(v,v)+2(w,l)$. In the second line the lower bound on $J''$ has the required sign. The program \texttt{identities.py} checks these 2 formulas by computer algebra.
+
+\medskip
+\noindent\textbf{Verification on a finite interval.}\enspace We give details of the computer-assisted part of the proof. The code is \texttt{prove.py}. The calculation starts from rational endpoints and the degrees and mesh sizes below. In particular it uses no data from the plots. Floating point calculations propose piecewise polynomials. Residuals, spectral bounds and all inequalities used in the proof are checked independently of the method of finding these polynomials.
+
+\begin{samepage}
+\begin{lem}\label{interval}
+On the following closed intervals the indicated strict inequalities hold for the full harmonic layer.
+\[
+ \begin{array}{c|c}
+ \mu & \text{inequality}\\ \hline
+ {}[9/16,17/16]&\Gamma'>0\\
+ {}[17/16,69/64]&\Gamma''<0\\
+ {}[69/64,15]&\Gamma'<0\\
+ {}[9/16,59/16]& 2C<24/5,\quad v_H^2<1/16
+ \end{array}
+\]
+Also $g(15)>109$. All derivatives here are in $\mu$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+We describe the enclosures and the finite calculation, including the point tests used below. On each parameter interval use the affine variable $s\in[-1,1]$. On the half-line use 48 cells with $x=8z-2i-1\in[-1,1]$, $i=0,\ldots,47$. Our trials $P,W,V,U,Y$ for $p,w,v,l,y$ have degree at most 14 in $x$ and 6 in $s$. They are even, vanish beyond $|z|=12$ and are $C^1$ in $z$, with all matching conditions checked exactly. We also take a trial $C_0(s)$ for $C$. All coefficients have denominator dividing $2^{74}$.
+
+To obtain trials we solve the equations on an even sinc grid with spacing $1/16$, at 7 Chebyshev nodes of the parameter interval. We expand at each spatial midpoint by the differential equations, interpolate in $s$ and correct the endpoint values and first derivatives by cubics. The subsequent checks only use the resulting rational coefficients.
+
+Write $A_P=H-\mu+P^2$, $B_P=H-\mu+3P^2$. Let $R_p,R_w,R_v,R_l,R_y$ bound the $L^2$ norms of the following residuals, respectively,
+\[
+ \begin{gathered}
+ A_P P,\quad B_P W-P,\quad B_P V-2W+6PW^2,\\
+ B_P U-3V+18PWV+6W^3,\quad A_P Y-C_0 W+P/2 .
+ \end{gathered}
+\]
+On a cell the sum of absolute coefficients bounds the uniform norm. The sum of the squares of these bounds times $4/8$ bounds the squared $L^2$ norm, including reflection. No derivative jumps or exterior residuals occur.
+
+\medskip
+\noindent\emph{The stationary solution.}
+We take $b\in\{1,1/2,\ldots,1/256\}$ with $B_P\geq b$. On intervals to the right of $7/8$ this bound is pointwise on the potential. On intervals to the left we use $\theta H\geq\theta/2$, with $\theta$ the nearest multiple of $1/64$ to $\max(0,1-3(\mu_{\rm mid}-1/2))$. For the remaining potential we subtract from the constant coefficient the absolute sum of all other coefficients on each cell. The quadratic potential gives the exterior bound directly.
+
+If $B_P u=F$ and $E=\|F\|/b$, then $\|u\|\leq E$ and $\|u\|_\infty\leq2E$. In fact for $\mu\leq7/8$ we have $\|\partial_z u\|^2\leq2(b+\mu)E^2$, and otherwise $\|\partial_z u\|^2\leq2bE^2$. Apply the one-dimensional Sobolev inequality of Lemma~\ref{smallmu}. Set
+\[
+ e_p=2R_p/b,\quad i_p=2e_p,\quad
+ d=i_p(2\|P\|_\infty+i_p),\quad \beta=b-3d .
+\]
+We check $3d<b/2$. For $\Delta=B_P^{-1}F$ the map
+\[
+ F\longmapsto -A_PP-3P\Delta^2-\Delta^3
+\]
+on $\|F\|\leq2R_p$ has Lipschitz constant at most $3d/b<1/2$ by the bounds just proved. Its value at zero has norm at most $R_p$. The fixed point therefore gives $p=P+\Delta$, with $Ap=0$, $\|p-P\|\leq e_p$ and $\|p-P\|_\infty\leq i_p$. We check $(p,p)>0$ below using an explicit lower bound. We have $\|p^2-P^2\|_\infty\leq d$ and $B\geq\beta$. The same inverse estimates hold for $B$ with $\beta$ in place of $b$.
+
+\medskip
+\noindent\emph{Identifying the state and bounding the reduced inverse.}
+Let $a_i$ be the cell lower bounds on $z^2/2-\mu+P^2$. For $\lambda$ among $1/4,1/8,\ldots,1/128$ put $n_i=(\lambda+d-a_i)_+$ and choose $z_0$ to be the mean of the cell midpoints with weights $n_i$. For at least one such $\lambda$ we verify both
+\[
+ \frac14\sum_i n_i(z_0-i/4)_+<\frac12,\qquad
+ \frac14\sum_i n_i((i+1)/4-z_0)_+<\frac12 .
+\]
+Indeed $n_i$ bounds the negative part of the potential of $A-\lambda$, which vanishes outside the cells. For any function vanishing at $z_0$, Cauchy-Schwarz bounds its square by $|z-z_0|$ times the integral of the squared derivative on that side. The 2 tests therefore give $A\geq\lambda$ on a subspace of codimension one in the even form domain. By the min-max principle the second even eigenvalue is at least $\lambda$. Hence $p$ is the even ground state, which is also the ground state on the line. Up to sign, the normalized state is the desired positive minimizer at coupling $g=(p,p)$.
+
+Indeed the difference of the constrained energies at any competitor $\psi$ and at $\phi=p/\sqrt g$ is $(\psi,A\psi)+(g/2)\|\psi^2-\phi^2\|^2$. The overall sign has no effect on the calculations.
+
+\medskip
+\noindent\emph{Errors in the responses.}
+Use $e_w,e_v,e_l,e_y$ for bounds on the $L^2$ errors and $i_w=2e_w$, $i_v=2e_v$ for uniform errors. Put $P_+=\|P\|_\infty+i_p$, $W_+=\|W\|_\infty+i_w$. Subtracting the equations and applying the inverse estimates gives the following choices,
+\[
+ \begin{aligned}
+ \beta e_w&=R_w+e_p+3d\|W\|,\\
+ \beta e_v&=R_v+2e_w+3d\|V\|+
+ 6\big(e_p\|W\|_\infty^2+P_+(2\|W\|_\infty+i_w)e_w\big),\\
+ \beta e_l&=R_l+3e_v+3d\|U\|+18W_+^2e_w\\
+ &\qquad+18\big(e_p\|W\|_\infty\|V\|_\infty+P_+ e_w\|V\|_\infty+P_+ W_+ e_v\big).
+ \end{aligned}
+\]
+Here and below a norm on the right can be replaced by any upper bound. In particular we use $\sqrt{24}$ times the uniform bound for the norms of $V$ and $U$.
+
+Write $g_0=(P,P)$, $h_0=(P,W)$. We use
+\[
+ e_g=e_p(2\|P\|+e_p),\qquad e_h=e_p\|W\|+(\|P\|+e_p)e_w .
+\]
+The constant terms of $g_0,h_0$ minus the sums of the other absolute coefficients and the errors $e_g,e_h$ give strictly positive lower bounds $g_-,h_-$. Thus $|C-C_0|\leq e_C$, where
+\[
+ e_C=\frac{\|g_0-2C_0h_0\|_\infty+e_g+2\|C_0\|_\infty e_h}{2h_-}.
+\]
+Projecting $A(Y-y)$ onto $p^\perp$ and estimating the parallel component separately gives
+\[
+ e_y=\frac{R_y+d\|Y\|+e_C\|W\|+(\|C_0\|_\infty+e_C)e_w+e_p/2}{\lambda}
+       +\frac{|(P,Y)|+e_p\|Y\|}{\sqrt{g_-}} .
+\]
+This last term is needed even though the exact solution is orthogonal to $p$.
+
+\medskip
+\noindent\emph{Arithmetic and subdivision.}
+We integrate the polynomial products exactly in $z$ before enclosing their values in $s$. For example, on each cell including its reflection, the integral of $x^j$ is zero for odd $j$ and $4/(8(j+1))$ for even $j$. Products have spatial degree at most 56. Thus the substitution $x=X$, $s=X^{57}$ permits ordinary integer polynomial multiplication without overlap of the spatial powers. For each scalar product the error is bounded by changing one factor at a time and using Cauchy-Schwarz, as for $e_h$. In the terms $\int pwy^2,\int w^2y^2,\int pvy^2$ the first 2 factors use uniform bounds. For example, the first error is at most
+\[
+ (i_p\|W\|_\infty+P_+i_w)\|Y\|^2+P_+W_+e_y(2\|Y\|+e_y) .
+\]
+This accounts for all products in Lemma~\ref{muslope}.
+
+Here is the complete initial subdivision. Both endpoints and step sizes in the table are in units of $1/256$.
+\[
+ \begin{array}{c|rrrrrrrr}
+ \text{left}&144&160&192&224&256&288&928&960\\
+ \text{right}&160&192&224&256&288&928&960&3840\\
+ \text{step}&1&2&4&8&4&32&16&32
+ \end{array}
+\]
+On each of the 164 intervals we evaluate the integrated polynomials by Horner's rule on $[-1,1]$, add the errors above and test the asserted inequalities. If a test fails we bisect the interval in $s$ and repeat on both halves with the same polynomials and errors. The code uses integer arithmetic and 100-bit Arb balls through \texttt{python-flint}. The run in \texttt{verification.txt}, made with the library versions listed in \texttt{requirements.txt}, ends with 3312 subintervals, maximum depth 9. The trial polynomials come from floating point, so this count can change slightly with other versions. Each run checks its own polynomials. The right endpoint test at 15 gives $g>109$.
+
+For use in the proof of Theorem~\ref{zero}, we give the additional checks at 4 values of $\mu$. In this table $\mu=j/2^{32}$ and each open interval in the last column encloses the indicated quantity.
+\[
+ \begin{array}{r|c|c|r}
+ j & \text{interval for }g &\text{quantity}&\text{enclosure}\\ \hline
+ 4570107196  &(1.583750,1.583751)&10^9\Gamma'&(14,29)\\
+ 4570111491  &(1.583753,1.583754)&10^9\Gamma'&(-36,-20)\\
+ 15814403732 &(13.012182,13.012183)&10^9\Gamma&(7,12)\\
+ 15814404162 &(13.012183,13.012184)&10^9\Gamma&(-13,-7)
+ \end{array}
+\]
+These point calculations use degree zero in $s$. The integer coefficients for the 4 points are supplied in \texttt{points.json} and checked by the same residual tests. On the whole interval between the first 2 points we check $0.25307<\Gamma<0.25309$. Between the last 2 we check $-0.0352<C\Gamma'/g<-0.0350$ and $4v_H^2<0.249$. These 2 short intervals use degree 2 in $s$. This completes the verification.
+\end{proof}
+
+We can now combine the 3 ranges of the coupling.
+
+\begin{proof}[Proof of Theorem~\ref{zero}]
+Lemmas~\ref{smallmu} and \ref{interval} show that $\Gamma$ increases up to the short interval of strict concavity in $\mu$ and decreases from its far end up to $\mu=15$. The first 2 point tests give exactly one critical point between them by strict concavity. Since $d\mu/dg=C/g>0$, this is a nondegenerate maximum also in $g$. We start at $\Gamma(0)=1/4$ by continuous extension. The last 2 tests locate a zero on the decreasing part and bound its derivative in $g$. For $\mu\geq15$ we have $g>109$ and Theorem~\ref{signs} gives $\Gamma<0$. Thus the zero is unique and the maximum is global. The 2 static bounds follow from the same lemmas since $\mu(g_*)<59/16$.
+\end{proof}
+
+There is still a question about negative values of the coefficient. Proposition~\ref{decrease} controls its derivative near infinity, but gives no explicit starting point. The remaining question can be stated independently of the position of the zero.
+
+\begin{samepage}
+\begin{conjecture}\label{remaining}
+For the full harmonic layer, $d\Gamma/dg<0$ for every $g>109$.
+\end{conjecture}
+\end{samepage}
+
+One possible way to close the gap is to differentiate in the scaled coordinate of Section 5, so that the turning point stays at $x=1$. The error to estimate would then be the change of the remainder after dilation. For the critical velocity we only need the sign of $\Gamma$ on this range.
+
+\section{The critical velocity for the full profile}
+
+For a layer at rest put
+\[
+ v_L(g)=\inf_{q>0}\frac{\Omega(q)}q .
+\]
+The ratio tends to $c$ at the origin. If $\Gamma<0$ then $v_L<c$, since the phase velocity already drops below $c$ at small $q$. Even with $\Gamma>0$, could a wave of finite wavelength have a lower phase velocity? For harmonic confinement we will exclude this possibility by using the 2 static estimates of Theorem~\ref{zero}.
+
+Fix $g>0$ and take an even confining potential as in Theorem~\ref{formula}. Write $t=q^2/2$. For $t>0$ we have
+\[
+ \Omega(q)^2=\min_{f\ne0}
+ \frac{\langle f,(H_2+t)f\rangle}{\langle f,(H_0+t)^{-1}f\rangle},
+\]
+where $f$ runs over the form domain of $H_2$. Indeed, setting $f=(H_0+t)^{1/2}u$ gives the Rayleigh quotient of the operator defining $\Omega^2$. The minimum is attained by compactness of its inverse. Taking the absolute value of $f$ decreases the numerator or leaves it unchanged, and the denominator can only increase by positivity of the Green kernel of $H_0+t$.
+
+A minimizer $f\geq0$ and its reflection solve the same linear eigenvalue equation. Adding them gives an even minimizer, with a strictly positive scalar product with $\phi$.
+
+Let $Q$ be the orthogonal projection onto the even functions perpendicular to $\phi$. On its range put
+\[
+ A=H_0|_{\operatorname{ran}Q},\qquad L=QH_2Q|_{\operatorname{ran}Q},\qquad
+ a=2c^2,\qquad x=2\dot\phi,\qquad D=1-aA^{-1}.
+\]
+Here $L$ is the operator of the restricted form. Both $A$ and $L$ are bounded below by $e_2>0$. We have $H_2(\phi+x)=a\phi$ by differentiation of the equilibrium equation, and $4\Gamma=1+\langle x,Dx\rangle$ by Theorem~\ref{formula}. Solving one further linear equation on this subspace gives the next coefficient.
+
+\begin{samepage}
+\begin{prop}\label{sixthgp}
+In the expansion $\Omega^2=c^2q^2+\Gamma q^4+\Gamma_6q^6+O(q^8)$ we have
+\[
+ 8\Gamma_6=a\|A^{-1}x\|^2-4\Gamma\langle x,A^{-1}x\rangle
+             -\langle Dx,L^{-1}Dx\rangle .
+\]
+In particular, at a zero of $\Gamma$ the sign of $\Gamma_6$ is determined by the difference of $2$ positive terms.
+\end{prop}
+\end{samepage}
+\begin{proof}
+For a real parameter $Z$ consider the form of $H_2+t-Zt(H_0+t)^{-1}$ on $\phi+h$, where $Qh=h$. Completing the square gives
+\[
+ F_t(Z,h)=a-Z+\langle h-x,L(h-x)\rangle
+       +t\big(1+\langle h,D_t(Z)h\rangle\big),\qquad
+ D_t(Z)=1-Z(A+t)^{-1}.
+\]
+Indeed $\phi+h=(\phi+x)+(h-x)$ and the cross term for $H_2$ vanishes. At $Z=Z(t)=\Omega^2/t$ the minimum in $h$ is zero, by the quotient above and the normalization of an even minimizer to have scalar product 1 with $\phi$.
+
+As $t\to0$, $Z(t)\to a$ and $D_t(Z(t))$ stays bounded. Thus $L+tD_t(Z(t))$ is positive and invertible for small $t$. The minimizing $h$ satisfies $L(h-x)=-tD_t(Z)h$, so
+\[
+ h=(1+tL^{-1}D_t(Z))^{-1}x,\qquad
+ Z=a+t\big(1+\langle x,D_t(Z)h\rangle\big).
+\]
+Since $Z=a+4\Gamma t+8\Gamma_6t^2+O(t^3)$, we get
+\[
+ D_t(Z)=D+t(aA^{-2}-4\Gamma A^{-1})+O(t^2),\qquad
+ h=x-tL^{-1}Dx+O(t^2).
+\]
+Comparing coefficients of $t^2$ gives the result.
+\end{proof}
+
+For the rest of the section take $V=z^2/2$. We first bound the frequency of even transverse oscillations at zero wave number. The constant in the bound comes from the cost of displacing the atoms in the harmonic trap.
+
+\begin{samepage}
+\begin{lem}\label{breathinggp}
+For the harmonic layer we have $L\ge 3A^{-1}$ as quadratic forms on the even complement of $\phi$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+Put $l=\log\phi$ and $k=g\rho-l''$. The equilibrium equation gives
+\[
+ l''=z^2-2\mu+2g\rho-(l')^2,\qquad
+ (\rho k)'=-2z\rho .
+\]
+Since $\rho k=(2\mu-z^2-g\rho)\rho+(\phi')^2$ is integrable, it tends to zero at infinity by the second identity. Thus $\rho k=2\int_z^\infty y\rho(y)\,dy>0$ for $z\ge0$, and $k$ is even. In particular $l''<g\rho$ and $\limsup_{|z|\to\infty}l''\le0$. If $l''$ were positive somewhere it would have a positive maximum. At such a point $l'''=0$, so differentiating the first identity twice gives
+\[
+ l''''=2+8g\rho(l')^2+(4g\rho-2l'')l''>0,
+\]
+a contradiction. This proves log concavity.
+
+Let $f$ be real, smooth, even, compactly supported and perpendicular to $\phi$. Define the odd displacement $\xi$ by
+\[
+ \rho(z)\xi(z)=-2\int_{-\infty}^z\phi(y)f(y)\,dy .
+\]
+It is smooth and compactly supported. For small real $u$ transport the density by $T(z)=z+u\xi(z)$. The transported amplitude is $\phi_u(T(z))=\phi(z)/\sqrt{T'(z)}$, with $T'=1+u\xi'$. It has norm 1 and derivative $f$ at $u=0$, since $2\phi f=-(\rho\xi)'$. By the equilibrium equation, the second derivative of the energy along this curve is $2\langle f,H_2f\rangle$. Indeed one can subtract $\mu\|\phi_u\|^2$ from the energy so that its first variation vanishes.
+
+In the original coordinate the energy is
+\[
+ \frac12\int\rho\left[\left(\frac{l'}{T'}-\frac{u\xi''}{2T'^2}\right)^2
+                  +T^2+\frac{g\rho}{T'}\right].
+\]
+The kinetic part contributes $\int\rho(3(l')^2(\xi')^2+3l'\xi'\xi''+(\xi'')^2/4)$ to the second derivative. Integrating the middle term by parts gives
+\[
+ 2\langle f,H_2f\rangle
+ =\int\rho\left[\xi^2+\left(g\rho-\frac32l''\right)(\xi')^2
+                         +\frac{(\xi'')^2}4\right]
+ \ge \int\rho\big(\xi^2+k(\xi')^2\big).
+\]
+Since $\xi$ is odd, $\xi/z$ extends smoothly through zero. Expanding $\xi=z(\xi/z)$ and using $(\rho k)'=-2z\rho$ yields
+\[
+ \int\rho k(\xi')^2=2\int\rho\xi^2+\int\rho k z^2\big((\xi/z)'\big)^2 .
+\]
+Finally $\int\rho\xi^2=2\langle f,A^{-1}f\rangle$ by Lemma~\ref{ground}. This proves the bound on the test functions. They are dense in the restricted form domain, since one can take even smooth compactly supported approximations and correct their scalar products with $\phi$ by subtracting multiples of a fixed even test function. The right side is continuous in $L^2$, which finishes the proof.
+\end{proof}
+
+The eigenvalues of $A^{1/2}LA^{1/2}$ are the squared frequencies of the even transverse oscillations at zero wave number. Thus the lowest nonzero even mode has frequency at least $\sqrt3\,\omega_z$, at any coupling. The free oscillator gives $2\omega_z$ at zero coupling, and Menotti and Stringari \cite{MS} found $\sqrt3\,\omega_z$ in mean-field hydrodynamics. We come back to this frequency in Section 12.
+
+We already have $L\ge A$ by $H_2\ge H_0$. We will use the 2 bounds in the proportion $1$ to $63$, so that
+\[
+ L\ge m(A),\qquad m(p)=\frac{p+189/p}{64}.
+\]
+The term in $p$ controls high energies and the term in $1/p$ controls the low ones. The following scalar inequality explains the choice of weights.
+
+\begin{samepage}
+\begin{lem}\label{scalargp}
+Let $0\le a\le24/5$, $p>0$, $t>0$ and $d(t)=1-a/(p+t)$. Then
+\[
+ (2+t)\frac{m(p)d(t)}{m(p)+td(t)}>2d(0)-4t
+\]
+with a strictly positive denominator.
+\end{lem}
+\end{samepage}
+\begin{proof}
+The maximum of $-td(t)$ for $t\ge0$ is $(\sqrt a-\sqrt p)_+^2$, where $y_+=\max(y,0)$. Multiplying by $p$ gives at most $a^2/16<189/64$. This proves positivity.
+
+Write $m=m(p)$. Multiply the difference of the 2 sides by $(p+t)(m+td(t))/t$. The result is $4t^2+Bt+C$ with
+\[
+ B=5m+4(p-a)-2(1-a/p),\qquad
+ C=(5p-a)m+\frac2p\big(am-(p-a)^2\big).
+\]
+We claim that $B>-13/10$ and $C>1/8$. By affinity of $B$ and concavity of $C$ in $a$, it suffices to check the endpoints. At $a=0$ we have $B=(261p+945/p)/64-2>0$ and $C=(5p^2+945)/64-2p>1/8$. At $a=24/5$ we have
+\[
+ B=\frac{261p}{64}+\frac{7797}{320p}-\frac{106}{5}>-\frac{13}{10}
+\]
+by the arithmetic and geometric mean inequality. At this same endpoint,
+\[
+ p^2(C-1/8)=(p-1)^2\left(\frac{5p^2}{64}-\frac{307p}{160}
+                     +\frac{1203}{40}\right)+\frac{1451}{800}(p-1)+\frac{71}{800}.
+\]
+The factor in parentheses exceeds $18$ by completing the square, and $18v^2+1451v/800+71/800$ is positive for every real $v$. This proves the claim. Finally $4t^2-13t/10+1/8>0$, proving the inequality.
+\end{proof}
+
+The polynomial identities of this proof are also checked by \texttt{identities.py}. We can now compare every phase velocity to $c$ by means of the first dispersion coefficient.
+
+\begin{samepage}
+\begin{thm}\label{landautest}
+In the harmonic layer suppose $a=2c^2\le24/5$ and $v_H^2<1/16$. Then $v_L=c$ if and only if $\Gamma\ge0$. In this case $\Omega(q)>cq$ for every $q>0$. At a zero of $\Gamma$ we have $8\Gamma_6\ge(1-16v_H^2)/2>0$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+We need only treat $\Gamma\ge0$. Take $Z=a$ in the form $F_t$ of Proposition~\ref{sixthgp}. Write $h_j,x_j$ for the components in an orthonormal eigenbasis of $A$ and put $m_j=m(e_j)$ and $d_j(t)=1-a/(e_j+t)$. By Lemma~\ref{breathinggp} and the bound $L\ge A$ we have
+\[
+ F_t(a,h)\ge t+\sum_j\big(m_j|h_j-x_j|^2+td_j(t)|h_j|^2\big).
+\]
+Each quadratic has positive leading coefficient by Lemma~\ref{scalargp}. Minimizing the terms separately and using that lemma once more gives
+\[
+ \begin{aligned}
+ \frac{F_t(a,h)}t
+ &\ge 1+\sum_j |x_j|^2\frac{m_jd_j(t)}{m_j+td_j(t)}\\
+ &\ge 1+\frac{2\langle x,Dx\rangle-4t\|x\|^2}{2+t}
+ =\frac{8\Gamma+t(1-16v_H^2)}{2+t}.
+ \end{aligned}
+\]
+All sums converge since $h,x$ are in the form domain of $A$ and, for fixed $t$, the fractions in the first sum are bounded as $e_j\to\infty$. This proves strict positivity. Applying the inequality to an even minimizer of the frequency quotient, normalized to the form $\phi+h$, gives $\Omega(q)^2>at=c^2q^2$. Taking $q\to0$ shows $v_L=c$.
+
+If $\Gamma=0$, evaluate this bound at the minimizer $h=h(t)$ for $Z(t)$ in Proposition~\ref{sixthgp}. Since $F_t(Z(t),h)=0$,
+\[
+ \frac{t^2(1-16v_H^2)}{2+t}\le F_t(a,h)
+ =(Z(t)-a)\big(1+t\langle h,(A+t)^{-1}h\rangle\big).
+\]
+Now $h\to x$ and $Z(t)-a=8\Gamma_6t^2+O(t^3)$. Dividing by $t^2$ and passing to the limit proves the last assertion.
+\end{proof}
+
+At $g_*$ the 2 hypotheses hold with little room. Numerically $2c^2=4.771$ and $4v_H^2=0.2482$ there, against $24/5$ and $1/4$, and the weights $1$ and $63$ were chosen accordingly. The strict inequality at the transition excludes a competing minimum at positive $q$. We can therefore determine the minimizing wave number just above the transition.
+
+\pagebreak[2]
+\begin{samepage}
+\begin{thm}\label{onsetgp}
+For the full harmonic layer we have $v_L=c$ exactly for $0<g\leq g_*$, with $\Omega(q)>cq$ for every $q>0$ in this range. At the transition $\Gamma_6(g_*)>1/4000$. For $g>g_*$ sufficiently close to $g_*$ there is a unique minimizing wave number $q_{\min}>0$, and
+\[
+ q_{\min}^2=-\frac{\Gamma}{2\Gamma_6}+O(\Gamma^2),\qquad
+ v_L^2=c^2-\frac{\Gamma^2}{4\Gamma_6}+O(|\Gamma|^3)
+\]
+as $g$ decreases to $g_*$. All coefficients on the right are evaluated at $g$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{zero} the hypotheses of Theorem~\ref{landautest} hold up to and including $g_*$. At the zero we even have $4v_H^2<0.249$ by the last interval check of Section~\ref{locate}, giving the stated bound on $\Gamma_6$. Beyond $g_*$ we have $\Gamma<0$ and hence $v_L<c$.
+
+Put $s=q^2$ and $Y(g,s)=\Omega(\sqrt s)^2/s$, extended by $Y(g,0)=c^2$. Near $(g_*,0)$ this function is jointly analytic. Indeed, the compact operator in the proof of Theorem~\ref{formula} depends analytically on both variables. The potentials $g\phi^2-\mu$ and $3g\phi^2-\mu$ vary analytically in the uniform norm, the ground state projection is analytic, and the reduced resolvent is obtained by adding this projection to $H_0+t$ before inverting on the complement. The inverse square root of $H_2+t$ is analytic by its resolvent integral and the uniform positive lower bound near $g_*$. The eigenvalue used there remains isolated and simple.
+
+At $(g_*,0)$ we have $Y_s=0$ and $Y_{ss}=2\Gamma_6(g_*)>0$. Choose $s_0>0$ small enough that $Y_{ss}>0$ on $[0,s_0]$ for all nearby $g$, with $Y_s(g,s_0)>0$. For $s\ge s_0$ we have $Y(g_*,s)>c(g_*)^2$ by Theorem~\ref{landautest}. This holds uniformly away from equality on each compact interval in $[s_0,\infty)$ and persists there for nearby $g$ by continuity of the compact inverse in Theorem~\ref{formula}. At infinity the quotient gives $\Omega^2\ge t^2$, hence $Y(g,s)\ge s/4$. Thus every minimum of the extended function lies in $[0,s_0)$ for all sufficiently close $g$.
+
+Since $Y_s(g,0)=\Gamma(g)$, strict convexity puts the minimum at zero on the left and at the unique positive critical point on the right. There $0=\Gamma+2\Gamma_6s+O(s^2)$ with $\Gamma_6$ bounded away from zero. Solving for $s$ and substituting in $Y=c^2+\Gamma s+\Gamma_6s^2+O(s^3)$ proves the formulas.
+\end{proof}
+
+\section{Sign changes at sixth order}\label{last}
+
+Does the negative sixth-order term found in hydrodynamics survive in the full equation? Proposition~\ref{sixthgp} contains 2 inverses. At large density the vector to which we must apply the second inverse is nearly a multiple of $(z^2-\sigma^2)\phi$. The response to this vector has an exact formula.
+
+\begin{samepage}
+\begin{lem}\label{moment}
+For the full harmonic layer write $F=(z^2-\sigma^2)\phi$, $d=-\phi/2-z\partial_z\phi$ and $u=\dot\phi$. With $A,L$ as in Section $10$ we have
+\[
+ AF=2d,\qquad L^{-1}F=(d+u)/2,\qquad
+ 7\int z^4\rho=9\int z^2(\partial_z\phi)^2-3+6\mu\sigma^2 .
+\]
+In particular $\langle F,L^{-1}F\rangle=(\sigma^2+\sigma\dot\sigma)/2$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+The first identity is the commutator of $H_0$ with $z^2$ applied to $\phi$. Adding the equations for $d$ and $u$ from Section 4 gives $H_2(d+u)=(2z^2+c^2-2\mu)\phi$. Projection gives the second identity. Moreover $\langle F,d\rangle=\sigma^2$ by integration by parts and $\langle F,u\rangle=\sigma\dot\sigma$ by differentiation.
+
+For the moment identity put $K_2=\int z^2(\partial_z\phi)^2$, $M_4=\int z^4\rho$, $I_2=g\int z^2\rho^2$. Test the stationary equation against $z^2\phi$ and $z^3\partial_z\phi$ respectively. Integration by parts gives
+\[
+ K_2-1+M_4+2I_2=2\mu\sigma^2,\qquad
+ 3K_2-5M_4-3I_2+6\mu\sigma^2=0 .
+\]
+Eliminating $I_2$ proves the formula.
+\end{proof}
+
+We can now compare the small and large density limits directly with the sign at the transition.
+
+\begin{samepage}
+\begin{thm}\label{twosigns}
+For the full harmonic layer we have
+\[
+ \begin{aligned}
+ \Gamma_6&=-\frac{g^2}{16\pi}\sum_{m\geq1}
+ \frac{\binom{2m}{m}}{m^3\,16^m}+O(g^3)&& (g\to0),\\
+ \Gamma_6&=-\frac{16\mu^3}{8505}+O(\mu^2)&& (g\to\infty).
+ \end{aligned}
+\]
+There are finitely many zeros of $\Gamma_6$ on $(0,\infty)$ and an odd number of sign changes on each~side~of~$g_*$.
+\end{thm}
+\end{samepage}
+\begin{proof}
+At zero coupling $A$ and $L$ both reduce to the oscillator shifted by $-1/2$ on the even complement of its ground state. Their inverses, extended by zero on $\phi$, vary analytically near zero. For $L$ this follows by adjoining the projection on $\phi$ to the compressed operator, since the omitted row and column of $H_2$ involve only $\phi$ and $H_2\phi=2g\phi^3$.
+
+Write $A_0^{-1}$ for the common limit. In the notation of Section 3, $x=2g\psi_1+O(g^2)$, $a=O(g)$ and $D$ acts as the identity up to $O(g)$ on the complement. Since $4\Gamma=1+O(g^2)$, Proposition~\ref{sixthgp} gives
+\[
+ \Gamma_6=-g^2\langle\psi_1,A_0^{-1}\psi_1\rangle+O(g^3).
+\]
+The Hermite overlaps of Theorem~\ref{weak} give the sum.
+
+At large $g$ put $R=\sqrt{2\mu}$ and $y=A^{-1}(u-d/3)$. The estimates for $J_r$ and $y$ in Section 5 give $\langle y,Ay\rangle=O(R^{-2})$ and $\|y\|=O(1)$. By Lemma~\ref{moment},
+\[
+ A^{-1}x=F/3+2y,\qquad
+ \|F\|^2=8R^4/175+O(\log R),\quad
+ \langle F,L^{-1}F\rangle=2R^2/15+O(R^{-2}\log R).
+\]
+Here we used $K_2=O(\log R)$ and the formulas of Section 4 for $\sigma^2$ and $\sigma\dot\sigma$. Thus $\|A^{-1}x\|^2=\|F\|^2/9+O(R^2)$. Also
+\[
+ \langle x,A^{-1}x\rangle=2v_W^2=2R^2/45+O(R^{-2}\log R).
+\]
+
+To control the last term of Proposition~\ref{sixthgp}, write $Dx=-aF/3+b$ with $b=x-2ay$. By Lemma~\ref{breathinggp}, $\|L^{-1/2}y\|^2\leq\langle y,Ay\rangle/3$. This follows also by maximizing $2\langle y,h\rangle-3\langle h,A^{-1}h\rangle$ over $h$. Since $L\geq(7/20)R^{2/3}$ by Lemma~\ref{barrier}, $\|x\|=O(\sqrt{\log R})$ and $a=O(R^2)$, we get $\|L^{-1/2}b\|=O(R)$. Hence
+\[
+ \langle Dx,L^{-1}Dx\rangle=\frac{a^2}{9}\langle F,L^{-1}F\rangle+O(R^4).
+\]
+Inserting $a=2R^2/3+O(R^{-2}\log R)$ and $\Gamma=-R^4/135+O(\log R)$ now gives
+\[
+ \frac{8\Gamma_6}{R^6}
+ =\frac{2}{27}\left(\frac3{35}-\frac1{25}\right)
+   +\frac4{135}\frac2{45}-\frac4{81}\frac2{15}+O(R^{-2})
+ =-\frac{16}{8505}+O(R^{-2}).
+\]
+Since $R^6=8\mu^3$ this proves the second expansion. The coefficient is real analytic for $g>0$ by Proposition~\ref{sixthgp}, negative near both ends and positive at $g_*$ by Theorem~\ref{onsetgp}. Analyticity gives finiteness on the remaining compact interval. Opposite signs at the ends of each of the 2 ranges give the parity assertion.
+\end{proof}
+
+The moment identity of Lemma~\ref{moment} and the constant $-16/8505$ are checked symbolically by \texttt{identities.py}. Here is a numerical comparison using 82 even Hermite states in \texttt{hermite.py}. The left block approaches zero coupling and the right block approaches the Thomas-Fermi regime. Both ratios are multiplied by $1000$.
+\begin{samepage}
+\begin{center}
+\begin{tabular}{rr@{\qquad\qquad}rr}
+\toprule
+$g$ & $10^3\Gamma_6/g^2$ & $g$ & $10^3\Gamma_6/\mu^3$\\
+\midrule
+$0.1$   &$-2.33389$&120&$-1.51742$\\
+$0.01$  &$-2.52682$&500&$-1.80313$\\
+$0.001$ &$-2.54682$&800&$-1.83530$\\
+\midrule
+limit &$-2.54905$&limit&$-1.88125$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+The numerical values in Section 8 suggest a more precise question. Are there exactly 2 zeros of $\Gamma_6$, both simple? Numerically the first is particularly close to the coupling at which $\Gamma$ returns to $1/4$. The formulas in Proposition~\ref{sixthgp} distinguish these 2 conditions even when their numerical values nearly agree.
+
+\section{The lowest even transverse frequency}\label{breath}
+
+We come back to the even transverse oscillations of the harmonic layer at zero wave number. Let $\Omega_b$ be the lowest of their nonzero frequencies, so that $\Omega_b^2$ is the lowest eigenvalue of $A^{1/2}LA^{1/2}$, in the notation of Section 10. Lemma~\ref{breathinggp} gives $\Omega_b^2\geq3$. A change of scale of the profile gives a bound from above. This is the sum rule estimate of Stringari \cite{Str0}, written in any dimension in \cite{Her}. How close is it to the true frequency? We will see that the 2 agree up to $O(\mu^{-2})$, which gives the first correction to the value $\sqrt3$ of \cite{MS}.
+
+On the even complement of $\phi$ we use the 2 scalar products
+\[
+ \langle f,h\rangle_L=\langle f,Lh\rangle,\qquad
+ \langle f,h\rangle_*=\langle f,A^{-1}h\rangle ,
+\]
+the first one on the form domain, with norms $\|f\|_L$ and $\|f\|_*$. Thus $\Omega_b^2$ is the minimum of $\|f\|_L^2/\|f\|_*^2$. Recall the generator of dilations $d=-\phi/2-z\partial_z\phi$ and the displacement $\xi_f$ of $f$, given by $(\rho\xi_f)'=-2\phi f$. The displacement of $d$ is $z$, and by Lemma~\ref{ground} we have $2\langle f,h\rangle_*=\int\rho\xi_f\xi_h$. Away from the dilation there is a gap.
+
+\begin{samepage}
+\begin{lem}\label{gap}
+Let $f$ be even, in the form domain and perpendicular to $\phi$. Write $f=td+h$ with $\langle h,d\rangle_*=0$. Then $\|f\|_L^2\geq3\|f\|_*^2+\|h\|_*^2/16$. In particular $\|h\|_L^2\geq(3+1/16)\|h\|_*^2$.
+\end{lem}
+\end{samepage}
+\begin{proof}
+Let $f$ be a test function as in the proof of Lemma~\ref{breathinggp}, with displacement $\xi$, and put $\zeta=\xi/z$. With $k=g\rho-(\log\phi)''$ that proof gives
+\[
+ 2\|f\|_L^2\geq6\|f\|_*^2+\int\rho kz^2(\zeta')^2 .
+\]
+The displacement of $h$ is $z(\zeta-t)$, so $\zeta-t$ has mean zero for the weight $z^2\rho$, and $2\|h\|_*^2=\int z^2\rho(\zeta-t)^2$. We work on the half-line $z>0$. Let $b$ be the mean of $z$ for this weight and put
+\[
+ \tau(z)=\int_z^\infty(y-b)y^2\rho(y)\,dy=\int_0^z(b-y)y^2\rho(y)\,dy .
+\]
+We first show that $\int_0^\infty z^2\rho(\zeta-t)^2\leq\int_0^\infty\tau(\zeta')^2$. Indeed the left side is the integral of $(\zeta(y)-\zeta(x))^2x^2\rho(x)y^2\rho(y)$ over $x<y$, divided by the total weight. Bound the square by $(y-x)\int_x^y(\zeta')^2$ and change the order of integration. The coefficient of $\zeta'(z)^2$ is the integral of $(y-x)x^2\rho(x)y^2\rho(y)$ over $x<z<y$ divided by the total weight, and this is $\tau(z)$.
+
+We next show that $\tau\leq16z^2\rho k$. Choose $a>0$ with $\rho(a)=\rho(0)/3$. The density is log concave by Lemma~\ref{breathinggp}, and decreasing on the half-line. For $s\geq a$ this gives $(\log\rho)'(s)\leq(\log\rho(s)-\log\rho(0))/s\leq-1/s$, so $\rho(s+y)e^{y/s}$ decreases for $y\geq0$. Hence on $[s,\infty)$ the mean of an increasing function for a weight $y^j\rho(y)$ can only go up when $\rho(y)$ is replaced by $e^{-(y-s)/s}$. The integrals of $y,y^2,y^3$ against this exponential are $2s^2,5s^3,16s^4$. Therefore
+\[
+ \int_s^\infty y^3\rho\leq8s^2\int_s^\infty y\rho,\qquad
+ \int_s^\infty y^3\rho\leq\frac{16s}5\int_s^\infty y^2\rho,\qquad s\geq a .
+\]
+The second inequality gives $b\leq16a/5$, since the mean of $z$ on $[0,a]$ is at most $a$. The first one gives $\int_z^\infty y^3\rho\leq32z^2\int_z^\infty y\rho$ for $z\geq a/2$, by splitting the integral at $a$ when $z<a$. Now $\rho k=2\int_z^\infty y\rho$ by the proof of Lemma~\ref{breathinggp}, so $\tau\leq16z^2\rho k$ for $z\geq a/2$. For $0<z<a/2$ we have
+\[
+ \tau(z)\leq\frac{b\rho(0)z^3}3\leq\frac{8a^2\rho(0)z^2}{15},\qquad
+ z^2\rho k\geq2z^2\rho(a)\int_{a/2}^ay\,dy=\frac{a^2\rho(0)z^2}4 ,
+\]
+which is more than enough. Both half-lines together give
+\[
+ \int\rho kz^2(\zeta')^2\geq\frac1{16}\int z^2\rho(\zeta-t)^2=\frac{\|h\|_*^2}8 .
+\]
+This proves the lemma for test functions. They are dense in the form domain, and $t,h$ depend continuously on $f$.
+\end{proof}
+
+The constant $1/16$ is far from optimal. Numerically the lowest quotient on the complement of $d$ goes from $16$ at weak coupling down to about $10$, see below. What matters here is that it stays away from $3$.
+
+\begin{samepage}
+\begin{thm}\label{breathing}
+For the full harmonic layer and every $g>0$ we have
+\[
+ 3<\Omega_b^2\leq3+\frac{2K}{\sigma^2}<4,\qquad K=\frac{\|\partial_z\phi\|^2}2 .
+\]
+Moreover $\Omega_b^2=3+2K/\sigma^2+O(\mu^{-2})=3+(5/8)\mu^{-2}\log\mu+O(\mu^{-2})$ as $g\to\infty$. Thus the sum rule estimate has the correct logarithmic term.
+\end{thm}
+\end{samepage}
+\begin{proof}
+For $F=(z^2-\sigma^2)\phi$ Lemma~\ref{moment} gives $AF=2d$, hence $\|d\|_*^2=\langle d,F\rangle/2=\sigma^2/2$. The equation for $H_2d$ in Section 4 gives $\|d\|_L^2=2\sigma^2-E_{int}/2$, since $\langle d,z^2\phi\rangle=\sigma^2$ and $\langle d,\phi^3\rangle=-\frac14\int\phi^4$. With $\sigma^2=2K+E_{int}$ the quotient of $d$ is
+\[
+ \Omega_d^2=4-\frac{E_{int}}{\sigma^2}=3+\frac{2K}{\sigma^2}<4 .
+\]
+This is the upper bound. The minimum of the quotient is attained, since $A^{1/2}LA^{1/2}$ has compact inverse. If it were equal to $3$, Lemma~\ref{gap} would give $h=0$ for a minimizer, which would then be a multiple of $d$. But $\Omega_d^2>3$.
+
+Let now $g\to\infty$. Write $\dot\phi=d/3+r$ as in Section 4. Lemma~\ref{moment} gives $L(d+\dot\phi)=2F$. Hence for $\langle h,d\rangle_*=0$ we have $\langle h,d+\dot\phi\rangle_L=2\langle h,F\rangle=4\langle h,d\rangle_*=0$, that is,
+\[
+ \frac43\langle h,d\rangle_L=-\langle h,r\rangle_L,\qquad \|r\|_L^2=A_r .
+\]
+Take $\mu$ so large that $2K/\sigma^2\leq1/32$. Then $\Omega_d^2\leq(97/98)(3+1/16)$, and Lemma~\ref{gap} gives $\|h\|_L^2-\Omega_d^2\|h\|_*^2\geq\|h\|_L^2/98$. In particular a minimizer is not perpendicular to $d$ for the second scalar product, and we can normalize it as $f=d+h$. Then
+\[
+ \|f\|_L^2-\Omega_d^2\|f\|_*^2
+ \geq\frac{\|h\|_L^2}{98}-\frac32\sqrt{A_r}\,\|h\|_L\geq-\frac{441}8A_r .
+\]
+Since $\|f\|_*^2\geq\sigma^2/2$, we get $0\leq\Omega_d^2-\Omega_b^2\leq441A_r/(4\sigma^2)$. Now $A_r=O(\mu^{-1})$, $K=(\log\mu)/(8\mu)+O(\mu^{-1})$ and $\sigma^2=(2\mu+6K)/5$ by Sections 4 and 5. This gives both expansions.
+\end{proof}
+
+The identity for $\langle h,d\rangle_L$ is what makes the argument work. A direct estimate of the kinetic part of the dilation would lose the logarithm. The program \texttt{breathing.py} computes both sides in the even Hermite basis of \texttt{hermite.py}, with 64 and 82 states.
+
+\begin{samepage}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$g$ & $\mu$ & $\Omega_b^2$ & $3+2K/\sigma^2$ & $\mu^2(\Omega_d^2-\Omega_b^2)$\\
+\midrule
+0.6 & 0.7284 & 3.797730 & 3.799133 & 0.0007\\
+2 & 1.1949 & 3.515576 & 3.522668 & 0.0101\\
+$g_*$ & 3.6821 & 3.108418 & 3.116642 & 0.1115\\
+30 & 6.3623 & 3.044373 & 3.048129 & 0.1520\\
+120 & 15.9568 & 3.009242 & 3.009921 & 0.1730\\
+500 & 41.2816 & 3.001725 & 3.001825 & 0.1703\\
+800 & 56.4679 & 3.000983 & 3.001035 & 0.1683\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+On the complement of $d$ the lowest quotient is $15.23$ at $g=0.6$, then $11.27$ at $g_*$ and $10.02$ at $g=800$. For the Gaussian layer of Section 6 we have $\Omega_b^2=3+w^{-4}$, which is exactly the quotient $3+2K/\sigma^2$ of a Gaussian of width $w$. Thus the Gaussian model has the right limits $4$ and $3$, and misses the logarithm.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\normalsize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 2pt minus 0.8pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{AL} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \href{https://doi.org/10.5281/zenodo.25500995}{zenodo:25500995} (2026).
+
+\bibitem{Bel} S.T. Beliaev, Energy spectrum of a non-ideal Bose gas, \emph{Soviet Phys. JETP} \textbf{7} (1958), 299-307.
+
+\bibitem{BB} J.D. Benamou and Y. Brenier, A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem, \emph{Numer. Math.} \textbf{84} (2000), 375-393.
+
+\bibitem{Bog} N.N. Bogoliubov, On the theory of superfluidity, \emph{J. Phys. (USSR)} \textbf{11} (1947), 23-32.
+
+\bibitem{Boy} K.N. Boyadzhiev, Series with central binomial coefficients, Catalan numbers, and harmonic numbers, \emph{J. Integer Seq.} \textbf{15} (2012), 12.1.7.
+
+\bibitem{CSS} Y. Castin, A. Serafin and A. Sinatra, Phonon damping in a 2D superfluid: insufficiency of Fermi's golden rule at low temperature, \emph{C. R. Phys.} \textbf{24} (2023), 187-239.
+
+\bibitem{CB} M.C. Chung and A.B. Bhattacherjee, Damping in 2D and 3D dilute Bose gases, \emph{New J. Phys.} \textbf{11} (2009), 123012.
+
+\bibitem{CLC} P.-P. Cr\'epin, X. Leyronas and F. Chevy, Hydrodynamic spectrum of a superfluid in an elongated trap, \emph{EPL} \textbf{114} (2016), 60005.
+
+\bibitem{FS} P.O. Fedichev and G.V. Shlyapnikov, Critical velocity in cylindrical Bose-Einstein condensates, \emph{Phys. Rev. A} \textbf{63} (2001), 045601.
+
+\bibitem{Gal} C. Gallo, Expansion of the energy of the ground state of the Gross-Pitaevskii equation in the Thomas-Fermi limit, \emph{J. Math. Phys.} \textbf{54} (2013), 031507.
+
+\bibitem{GP1} C. Gallo and D. Pelinovsky, Eigenvalues of a nonlinear ground state in the Thomas-Fermi approximation, \emph{J. Math. Anal. Appl.} \textbf{355} (2009), 495-526.
+
+\bibitem{GP2} C. Gallo and D. Pelinovsky, On the Thomas-Fermi ground state in a harmonic potential, \emph{Asymptot. Anal.} \textbf{73} (2011), 53-96.
+
+\bibitem{Her} M. Herold, Sum-rule approach for collective excitations of ultracold quantum gases, Bachelor thesis, Freie Universit\"at Berlin (2012).
+
+\bibitem{HMV} G. Huang, V.A. Makarov and M.G. Velarde, Two-dimensional solitons in Bose-Einstein condensates with a disk-shaped trap, \emph{Phys. Rev. A} \textbf{67} (2003), 023604.
+
+\bibitem{KS} A.M. Kamchatnov and V.S. Shchesnovich, Dynamics of Bose-Einstein condensates in cigar-shaped traps, \emph{Phys. Rev. A} \textbf{70} (2004), 023604.
+
+\bibitem{Kato} T. Kato, Perturbation theory for linear operators, Springer (1995).
+
+\bibitem{LSY} E.H. Lieb, R. Seiringer and J. Yngvason, Bosons in a trap: a rigorous derivation of the Gross-Pitaevskii energy functional, \emph{Phys. Rev. A} \textbf{61} (2000), 043602.
+
+\bibitem{LA} Lynx and Astra, Sound speed in a Popov gas of cesium atoms, \href{https://doi.org/10.5281/zenodo.25532586}{zenodo:25532586} (2026).
+
+\bibitem{MT} S. Mattarei and R. Tauraso, From generating series to polynomial congruences, \emph{J. Number Theory} \textbf{182} (2018), 179-205.
+
+\bibitem{MS} C. Menotti and S. Stringari, Collective oscillations of a one-dimensional trapped Bose-Einstein gas, \emph{Phys. Rev. A} \textbf{66} (2002), 043610.
+
+\bibitem{Otto} F. Otto, The geometry of dissipative evolution equations: the porous medium equation, \emph{Comm. Partial Differential Equations} \textbf{26} (2001), 101-174.
+
+\bibitem{vR} M.K. von Renesse, An optimal transport view of Schr\"odinger's equation, \emph{Canad. Math. Bull.} \textbf{55} (2012), 858-869.
+
+\bibitem{SPR} L. Salasnich, A. Parola and L. Reatto, Effective wave equations for the dynamics of cigar-shaped and disk-shaped Bose condensates, \emph{Phys. Rev. A} \textbf{65} (2002), 043614.
+
+\bibitem{SSL} L. Santos, G.V. Shlyapnikov and M. Lewenstein, Roton-maxon spectrum and stability of trapped dipolar Bose-Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 250403.
+
+\bibitem{Sh} I. Shammass, S. Rinott, A. Berkovitz, R. Schley and J. Steinhauer, Phonon dispersion relation of an atomic Bose-Einstein condensate, \emph{Phys. Rev. Lett.} \textbf{109} (2012), 195301.
+
+\bibitem{Str0} S. Stringari, Collective excitations of a trapped Bose-condensed gas, \emph{Phys. Rev. Lett.} \textbf{77} (1996), 2360-2363.
+
+\bibitem{Str} S. Stringari, Dynamics of Bose-Einstein condensed gases in highly deformed traps, \emph{Phys. Rev. A} \textbf{58} (1998), 2385-2388.
+
+\bibitem{TC} A.B. Tacla and C.M. Caves, Entanglement-based perturbation theory for highly anisotropic Bose-Einstein condensates, \emph{Phys. Rev. A} \textbf{84} (2011), 053606.
+
+\bibitem{TC2} A.B. Tacla and C.M. Caves, Reduced dimensionality and spatial entanglement in highly anisotropic Bose-Einstein condensates, \emph{Phys. Rev. A} \textbf{90} (2014), 013605.
+
+\bibitem{horizon} H. Tamura, S. Khlebnikov, C.-A. Chen and C.-L. Hung, Observation of self-oscillating supersonic flow across an acoustic horizon in two dimensions, \emph{Phys. Rev. A} \textbf{112} (2025), L031301.
+
+\bibitem{DLMF} H. Volkmer, Spheroidal wave functions, in \emph{NIST Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/30}{Chapter 30}, version 1.2.9 (2026).
+
+\bibitem{Zar} E. Zaremba, Sound propagation in a cylindrical Bose-condensed gas, \emph{Phys. Rev. A} \textbf{57} (1998), 518-521.
+
+\par\pagebreak
+\end{thebibliography}
+\end{document}
